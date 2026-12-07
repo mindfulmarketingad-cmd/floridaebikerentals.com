@@ -377,7 +377,7 @@ function gaLoader(site) {
 function adsenseLoader(site) {
   if (!site.adsense?.enabled || !site.adsense.publisherId) return "";
   const client = `ca-${site.adsense.publisherId}`;
-  return `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${attr(
+  return `<meta name="google-adsense-account" content="${attr(client)}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${attr(
     client
   )}" crossorigin="anonymous"></script>`;
 }
