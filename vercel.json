@@ -1399,8 +1399,328 @@
       "permanent": true
     },
     {
+      "source": "/find/beach-rentals/alys-beach/",
+      "destination": "/cities/alys-beach/bamboo-bicycle-company/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/apollo-beach/",
+      "destination": "/cities/apollo-beach/teked-mobile-bike-services-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/boynton-beach/",
+      "destination": "/cities/boynton-beach/trek-bike-shop-of-boynton-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/dania-beach/",
+      "destination": "/cities/dania-beach/back-to-eden-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/daytona-beach-shores/",
+      "destination": "/cities/daytona-beach-shores/blue-coast-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/deerfield-beach/",
+      "destination": "/cities/deerfield-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/indian-harbour-beach/",
+      "destination": "/cities/indian-harbour-beach/bobs-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/indian-rocks-beach/",
+      "destination": "/cities/indian-rocks-beach/island-marine-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/indian-shores/",
+      "destination": "/cities/indian-shores/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/jensen-beach/",
+      "destination": "/cities/jensen-beach/bikes-plus/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/juno-beach/",
+      "destination": "/cities/juno-beach/pedego-electric-bikes-and-e-bikes-in-juno-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/key-biscayne/",
+      "destination": "/cities/key-biscayne/bicycle-rental/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/naval-air-station-key-west/",
+      "destination": "/cities/naval-air-station-key-west/island-comfort-mobility/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/neptune-beach/",
+      "destination": "/cities/neptune-beach/jax-surf-paddle/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/palm-beach-gardens/",
+      "destination": "/cities/palm-beach-gardens/bike-sultan/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/pensacola-beach/",
+      "destination": "/cities/pensacola-beach/the-fun-store/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/redington-shores/",
+      "destination": "/cities/redington-shores/rad-bikes-beach-surf-and-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/royal-palm-beach/",
+      "destination": "/cities/royal-palm-beach/trek-bikes-wellington/",
+      "permanent": true
+    },
+    {
+      "source": "/find/beach-rentals/st-augustine-beach/",
+      "destination": "/cities/st-augustine-beach/st-augustine-ac-electric-bike-rentals/",
+      "permanent": true
+    },
+    {
       "source": "/find/bike-and-watersports-rentals-in-florida/",
       "destination": "/find/beach-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/anna-maria/",
+      "destination": "/cities/anna-maria/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/boynton-beach/",
+      "destination": "/cities/boynton-beach/trek-bike-shop-of-boynton-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/brooksville/",
+      "destination": "/cities/brooksville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/cape-canaveral/",
+      "destination": "/cities/cape-canaveral/a1a-beach-rentals-outdoor-center/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/coral-gables/",
+      "destination": "/cities/coral-gables/no-boundaries-sport-coral-gables/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/destin/",
+      "destination": "/cities/destin/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/doral/",
+      "destination": "/cities/doral/no-boundaries-sport/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/edgewater/",
+      "destination": "/cities/edgewater/yew-e-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/estero/",
+      "destination": "/cities/estero/trek-bike-shop-of-estero/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/eustis/",
+      "destination": "/cities/eustis/pure-cycles/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/gainesville/",
+      "destination": "/cities/gainesville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/groveland/",
+      "destination": "/cities/groveland/ego-depot/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/hialeah/",
+      "destination": "/cities/hialeah/epik-ridez-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/hollywood/",
+      "destination": "/cities/hollywood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/homestead/",
+      "destination": "/cities/homestead/homestead-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/indian-harbour-beach/",
+      "destination": "/cities/indian-harbour-beach/bobs-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/jacksonville-beach/",
+      "destination": "/cities/jacksonville-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/jensen-beach/",
+      "destination": "/cities/jensen-beach/bikes-plus/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/jupiter/",
+      "destination": "/cities/jupiter/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/lake-park/",
+      "destination": "/cities/lake-park/on-your-mark-performance-center-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/lakeland/",
+      "destination": "/cities/lakeland/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/lauderdale-by-the-sea/",
+      "destination": "/cities/lauderdale-by-the-sea/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/marco-island/",
+      "destination": "/cities/marco-island/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/navarre/",
+      "destination": "/cities/navarre/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/north-miami-beach/",
+      "destination": "/cities/north-miami-beach/aventura-e-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/oakland-park/",
+      "destination": "/cities/oakland-park/epic-cycles-fort-lauderdale/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/ormond-beach/",
+      "destination": "/cities/ormond-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/osprey/",
+      "destination": "/cities/osprey/voltaire-cycles/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/palm-beach-gardens/",
+      "destination": "/cities/palm-beach-gardens/bike-sultan/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/pensacola-beach/",
+      "destination": "/cities/pensacola-beach/the-fun-store/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/redington-shores/",
+      "destination": "/cities/redington-shores/rad-bikes-beach-surf-and-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/royal-palm-beach/",
+      "destination": "/cities/royal-palm-beach/trek-bikes-wellington/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/safety-harbor/",
+      "destination": "/cities/safety-harbor/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/sanibel/",
+      "destination": "/cities/sanibel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/sebastian/",
+      "destination": "/cities/sebastian/e-power-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/south-miami/",
+      "destination": "/cities/south-miami/somi-bike/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/st-augustine/",
+      "destination": "/cities/st-augustine/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/st-pete-beach/",
+      "destination": "/cities/st-pete-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/tarpon-springs/",
+      "destination": "/cities/tarpon-springs/tarpon-toms-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/thonotosassa/",
+      "destination": "/cities/thonotosassa/punk-ride/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/wesley-chapel/",
+      "destination": "/cities/wesley-chapel/rogan-e-bikes-wesley-chapel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/west-melbourne/",
+      "destination": "/cities/west-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/weston/",
+      "destination": "/cities/weston/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/wildwood/",
+      "destination": "/cities/wildwood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/delivery/winter-garden/",
+      "destination": "/cities/winter-garden/",
       "permanent": true
     },
     {
@@ -2294,8 +2614,728 @@
       "permanent": true
     },
     {
+      "source": "/find/ebike-rentals/apalachicola/",
+      "destination": "/cities/apalachicola/drift-rentals-e-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/apollo-beach/",
+      "destination": "/cities/apollo-beach/teked-mobile-bike-services-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/bokeelia/",
+      "destination": "/cities/bokeelia/island-bikeworks/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/bradenton/",
+      "destination": "/cities/bradenton/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/brooksville/",
+      "destination": "/cities/brooksville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/cantonment/",
+      "destination": "/cities/cantonment/cantonment-on-wheels-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/cape-canaveral/",
+      "destination": "/cities/cape-canaveral/a1a-beach-rentals-outdoor-center/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/clearwater/",
+      "destination": "/cities/clearwater/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/daytona-beach/",
+      "destination": "/cities/daytona-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/deerfield-beach/",
+      "destination": "/cities/deerfield-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/delray-beach/",
+      "destination": "/cities/delray-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/dunnellon/",
+      "destination": "/cities/dunnellon/electric-scooters-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/edgewater/",
+      "destination": "/cities/edgewater/yew-e-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/fernandina-beach/",
+      "destination": "/cities/fernandina-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/fort-pierce/",
+      "destination": "/cities/fort-pierce/island-ebikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/gainesville/",
+      "destination": "/cities/gainesville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/groveland/",
+      "destination": "/cities/groveland/ego-depot/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/hobe-sound/",
+      "destination": "/cities/hobe-sound/village-bike/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/homestead/",
+      "destination": "/cities/homestead/homestead-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/indian-shores/",
+      "destination": "/cities/indian-shores/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/inverness/",
+      "destination": "/cities/inverness/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/jacksonville-beach/",
+      "destination": "/cities/jacksonville-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/juno-beach/",
+      "destination": "/cities/juno-beach/pedego-electric-bikes-and-e-bikes-in-juno-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/lake-mary/",
+      "destination": "/cities/lake-mary/trek-bicycle-lake-mary/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/lauderdale-by-the-sea/",
+      "destination": "/cities/lauderdale-by-the-sea/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/mary-esther/",
+      "destination": "/cities/mary-esther/playtri-fort-walton-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/melbourne/",
+      "destination": "/cities/melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/mexico-beach/",
+      "destination": "/cities/mexico-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/mt-dora/",
+      "destination": "/cities/mt-dora/adrenaline-bike-works/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/ocala/",
+      "destination": "/cities/ocala/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/okeechobee/",
+      "destination": "/cities/okeechobee/big-lake-bike-rental/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/osprey/",
+      "destination": "/cities/osprey/voltaire-cycles/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/palm-coast/",
+      "destination": "/cities/palm-coast/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/panama-city-beach/",
+      "destination": "/cities/panama-city-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/panama-city/",
+      "destination": "/cities/panama-city/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/pompano-beach/",
+      "destination": "/cities/pompano-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/ponte-vedra-beach/",
+      "destination": "/cities/ponte-vedra-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/punta-gorda/",
+      "destination": "/cities/punta-gorda/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/royal-palm-beach/",
+      "destination": "/cities/royal-palm-beach/trek-bikes-wellington/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/safety-harbor/",
+      "destination": "/cities/safety-harbor/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/sanibel/",
+      "destination": "/cities/sanibel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/sebastian/",
+      "destination": "/cities/sebastian/e-power-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/seminole/",
+      "destination": "/cities/seminole/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/st-augustine-beach/",
+      "destination": "/cities/st-augustine-beach/st-augustine-ac-electric-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/st-george-island/",
+      "destination": "/cities/st-george-island/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/st-pete-beach/",
+      "destination": "/cities/st-pete-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/sunrise/",
+      "destination": "/cities/sunrise/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/watersound/",
+      "destination": "/cities/watersound/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/west-melbourne/",
+      "destination": "/cities/west-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-rentals/wilton-manors/",
+      "destination": "/cities/wilton-manors/carvelle-bikes/",
+      "permanent": true
+    },
+    {
       "source": "/find/ebike-repair-and-service-in-florida/",
       "destination": "/find/ebike-shops/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/altamonte-springs/",
+      "destination": "/cities/altamonte-springs/trek-bicycle-altamonte-springs/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/apalachicola/",
+      "destination": "/cities/apalachicola/drift-rentals-e-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/apollo-beach/",
+      "destination": "/cities/apollo-beach/teked-mobile-bike-services-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/bokeelia/",
+      "destination": "/cities/bokeelia/island-bikeworks/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/brooksville/",
+      "destination": "/cities/brooksville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/cantonment/",
+      "destination": "/cities/cantonment/cantonment-on-wheels-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/cape-canaveral/",
+      "destination": "/cities/cape-canaveral/a1a-beach-rentals-outdoor-center/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/coral-springs/",
+      "destination": "/cities/coral-springs/sunshine-e-ride-coral-springs/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/delray-beach/",
+      "destination": "/cities/delray-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/dunnellon/",
+      "destination": "/cities/dunnellon/electric-scooters-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/edgewater/",
+      "destination": "/cities/edgewater/yew-e-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/fort-myers-beach/",
+      "destination": "/find/ebike-rentals/fort-myers-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/fort-pierce/",
+      "destination": "/cities/fort-pierce/island-ebikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/groveland/",
+      "destination": "/cities/groveland/ego-depot/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/hobe-sound/",
+      "destination": "/cities/hobe-sound/village-bike/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/hollywood/",
+      "destination": "/find/ebike-rentals/hollywood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/holmes-beach/",
+      "destination": "/find/ebike-rentals/holmes-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/homestead/",
+      "destination": "/cities/homestead/homestead-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/hudson/",
+      "destination": "/cities/hudson/tressel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/indialantic/",
+      "destination": "/find/ebike-rentals/indialantic/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/inverness/",
+      "destination": "/cities/inverness/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/jacksonville-beach/",
+      "destination": "/cities/jacksonville-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/juno-beach/",
+      "destination": "/cities/juno-beach/pedego-electric-bikes-and-e-bikes-in-juno-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/key-west/",
+      "destination": "/find/ebike-rentals/key-west/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/lake-mary/",
+      "destination": "/cities/lake-mary/trek-bicycle-lake-mary/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/largo/",
+      "destination": "/find/ebike-rentals/largo/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/lauderdale-by-the-sea/",
+      "destination": "/cities/lauderdale-by-the-sea/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/marathon/",
+      "destination": "/find/ebike-rentals/marathon/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/mary-esther/",
+      "destination": "/cities/mary-esther/playtri-fort-walton-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/mexico-beach/",
+      "destination": "/cities/mexico-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/miami-beach/",
+      "destination": "/find/ebike-rentals/miami-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/miramar-beach/",
+      "destination": "/find/ebike-rentals/miramar-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/mt-dora/",
+      "destination": "/cities/mt-dora/adrenaline-bike-works/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/naples/",
+      "destination": "/find/ebike-rentals/naples/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/new-port-richey/",
+      "destination": "/find/ebike-rentals/new-port-richey/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/new-smyrna-beach/",
+      "destination": "/find/ebike-rentals/new-smyrna-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/niceville/",
+      "destination": "/cities/niceville/chain-reaction-cycles-fl-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/north-miami-beach/",
+      "destination": "/cities/north-miami-beach/aventura-e-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/oakland-park/",
+      "destination": "/cities/oakland-park/epic-cycles-fort-lauderdale/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/okeechobee/",
+      "destination": "/cities/okeechobee/big-lake-bike-rental/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/osprey/",
+      "destination": "/cities/osprey/voltaire-cycles/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/panama-city-beach/",
+      "destination": "/cities/panama-city-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/pembroke-park/",
+      "destination": "/cities/pembroke-park/tt-motos-miami-pembroke-park/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/pompano-beach/",
+      "destination": "/cities/pompano-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/ponte-vedra-beach/",
+      "destination": "/cities/ponte-vedra-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/port-charlotte/",
+      "destination": "/cities/port-charlotte/voltaire-cycles-and-e-bikes-north-port/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/port-richey/",
+      "destination": "/cities/port-richey/e-cycle-adventures-port-richey/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/royal-palm-beach/",
+      "destination": "/cities/royal-palm-beach/trek-bikes-wellington/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/safety-harbor/",
+      "destination": "/cities/safety-harbor/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/sanibel/",
+      "destination": "/cities/sanibel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/santa-rosa-beach/",
+      "destination": "/find/ebike-rentals/santa-rosa-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/sarasota/",
+      "destination": "/find/ebike-rentals/sarasota/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/sebastian/",
+      "destination": "/cities/sebastian/e-power-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/seminole/",
+      "destination": "/cities/seminole/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/st-augustine-beach/",
+      "destination": "/cities/st-augustine-beach/st-augustine-ac-electric-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/st-cloud/",
+      "destination": "/cities/st-cloud/viver-bicycle/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/st-george-island/",
+      "destination": "/cities/st-george-island/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/st-pete-beach/",
+      "destination": "/cities/st-pete-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/sunrise/",
+      "destination": "/cities/sunrise/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/thonotosassa/",
+      "destination": "/cities/thonotosassa/punk-ride/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/watersound/",
+      "destination": "/cities/watersound/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/wellington/",
+      "destination": "/cities/wellington/rds-e-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/wesley-chapel/",
+      "destination": "/cities/wesley-chapel/rogan-e-bikes-wesley-chapel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/west-palm-beach/",
+      "destination": "/find/ebike-rentals/west-palm-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/weston/",
+      "destination": "/cities/weston/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/wilton-manors/",
+      "destination": "/cities/wilton-manors/carvelle-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/winter-garden/",
+      "destination": "/cities/winter-garden/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-shops/winter-haven/",
+      "destination": "/cities/winter-haven/zoomx-powersports/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/big-pine-key/",
+      "destination": "/cities/big-pine-key/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/boca-grande/",
+      "destination": "/cities/boca-grande/gasparilla-adventures-golf-cart-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/bonita-springs/",
+      "destination": "/cities/bonita-springs/ebb-n-flow-sup-tours-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/brooksville/",
+      "destination": "/cities/brooksville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/cape-canaveral/",
+      "destination": "/cities/cape-canaveral/a1a-beach-rentals-outdoor-center/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/dania-beach/",
+      "destination": "/cities/dania-beach/back-to-eden-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/destin/",
+      "destination": "/cities/destin/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/dunedin/",
+      "destination": "/cities/dunedin/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/eastpoint/",
+      "destination": "/cities/eastpoint/island-adventures/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/fernandina-beach/",
+      "destination": "/cities/fernandina-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/gainesville/",
+      "destination": "/cities/gainesville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/hollywood/",
+      "destination": "/cities/hollywood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/indialantic/",
+      "destination": "/cities/indialantic/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/jacksonville/",
+      "destination": "/cities/jacksonville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/jupiter/",
+      "destination": "/cities/jupiter/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/miramar-beach/",
+      "destination": "/cities/miramar-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/navarre/",
+      "destination": "/cities/navarre/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/new-port-richey/",
+      "destination": "/cities/new-port-richey/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/panama-city/",
+      "destination": "/cities/panama-city/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/port-richey/",
+      "destination": "/cities/port-richey/e-cycle-adventures-port-richey/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/safety-harbor/",
+      "destination": "/cities/safety-harbor/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/st-petersburg/",
+      "destination": "/cities/st-petersburg/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/tampa/",
+      "destination": "/cities/tampa/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/tierra-verde/",
+      "destination": "/cities/tierra-verde/capt-yak-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/treasure-island/",
+      "destination": "/cities/treasure-island/",
+      "permanent": true
+    },
+    {
+      "source": "/find/ebike-tours/winter-springs/",
+      "destination": "/cities/winter-springs/adventure-cycling/",
       "permanent": true
     },
     {
@@ -2306,6 +3346,36 @@
     {
       "source": "/find/family-ebike-rentals-in-florida/",
       "destination": "/find/family-friendly/",
+      "permanent": true
+    },
+    {
+      "source": "/find/family-friendly/kissimmee/",
+      "destination": "/cities/kissimmee/",
+      "permanent": true
+    },
+    {
+      "source": "/find/family-friendly/miami/",
+      "destination": "/cities/miami/",
+      "permanent": true
+    },
+    {
+      "source": "/find/family-friendly/santa-rosa-beach/",
+      "destination": "/cities/santa-rosa-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/family-friendly/sarasota/",
+      "destination": "/cities/sarasota/",
+      "permanent": true
+    },
+    {
+      "source": "/find/family-friendly/tierra-verde/",
+      "destination": "/cities/tierra-verde/capt-yak-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/family-friendly/west-palm-beach/",
+      "destination": "/cities/west-palm-beach/",
       "permanent": true
     },
     {
@@ -2404,6 +3474,241 @@
       "permanent": true
     },
     {
+      "source": "/find/open-7-days/alys-beach/",
+      "destination": "/cities/alys-beach/bamboo-bicycle-company/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/apopka/",
+      "destination": "/cities/apopka/bike-with-nature/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/big-pine-key/",
+      "destination": "/cities/big-pine-key/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/boca-grande/",
+      "destination": "/cities/boca-grande/gasparilla-adventures-golf-cart-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/bonita-springs/",
+      "destination": "/cities/bonita-springs/ebb-n-flow-sup-tours-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/cape-canaveral/",
+      "destination": "/cities/cape-canaveral/a1a-beach-rentals-outdoor-center/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/captiva/",
+      "destination": "/cities/captiva/yolo-watersports-inc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/carrabelle/",
+      "destination": "/cities/carrabelle/gunner-pontoon-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/clearwater-beach/",
+      "destination": "/cities/clearwater-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/coconut-grove/",
+      "destination": "/cities/coconut-grove/bike-with-beats-coconut-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/coral-gables/",
+      "destination": "/cities/coral-gables/no-boundaries-sport-coral-gables/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/crystal-river/",
+      "destination": "/cities/crystal-river/sparkys-green-rides/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/dania-beach/",
+      "destination": "/cities/dania-beach/back-to-eden-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/daytona-beach-shores/",
+      "destination": "/cities/daytona-beach-shores/blue-coast-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/deland/",
+      "destination": "/cities/deland/jcs-bikes-boards-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/delray-beach/",
+      "destination": "/cities/delray-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/eastpoint/",
+      "destination": "/cities/eastpoint/island-adventures/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/englewood/",
+      "destination": "/cities/englewood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/estero/",
+      "destination": "/cities/estero/trek-bike-shop-of-estero/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/fort-pierce/",
+      "destination": "/cities/fort-pierce/island-ebikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/indian-rocks-beach/",
+      "destination": "/cities/indian-rocks-beach/island-marine-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/inlet-beach/",
+      "destination": "/cities/inlet-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/inverness/",
+      "destination": "/cities/inverness/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/islamorada/",
+      "destination": "/cities/islamorada/mai-dcor-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/juno-beach/",
+      "destination": "/cities/juno-beach/pedego-electric-bikes-and-e-bikes-in-juno-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/jupiter/",
+      "destination": "/cities/jupiter/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/lake-buena-vista/",
+      "destination": "/cities/lake-buena-vista/horsing-around-recreation-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/lauderdale-by-the-sea/",
+      "destination": "/cities/lauderdale-by-the-sea/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/mt-dora/",
+      "destination": "/cities/mt-dora/adrenaline-bike-works/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/neptune-beach/",
+      "destination": "/cities/neptune-beach/jax-surf-paddle/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/ocala/",
+      "destination": "/cities/ocala/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/osprey/",
+      "destination": "/cities/osprey/voltaire-cycles/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/pembroke-park/",
+      "destination": "/cities/pembroke-park/tt-motos-miami-pembroke-park/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/pensacola-beach/",
+      "destination": "/cities/pensacola-beach/the-fun-store/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/pompano-beach/",
+      "destination": "/cities/pompano-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/ponte-vedra-beach/",
+      "destination": "/cities/ponte-vedra-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/punta-gorda/",
+      "destination": "/cities/punta-gorda/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/redington-shores/",
+      "destination": "/cities/redington-shores/rad-bikes-beach-surf-and-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/stuart/",
+      "destination": "/cities/stuart/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/sunrise/",
+      "destination": "/cities/sunrise/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/tavares/",
+      "destination": "/cities/tavares/flint-creek-outfitters/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/valrico/",
+      "destination": "/cities/valrico/ajs-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/west-palm-beach/",
+      "destination": "/cities/west-palm-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/weston/",
+      "destination": "/cities/weston/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/wildwood/",
+      "destination": "/cities/wildwood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/wilton-manors/",
+      "destination": "/cities/wilton-manors/carvelle-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/open-7-days/winter-springs/",
+      "destination": "/cities/winter-springs/adventure-cycling/",
+      "permanent": true
+    },
+    {
       "source": "/find/scooter-rentals-near-clearwater-beach-florida/",
       "destination": "/cities/clearwater-beach/",
       "permanent": true
@@ -2474,8 +3779,428 @@
       "permanent": true
     },
     {
+      "source": "/find/scooter-rentals/anna-maria/",
+      "destination": "/cities/anna-maria/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/apopka/",
+      "destination": "/cities/apopka/bike-with-nature/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/clearwater-beach/",
+      "destination": "/cities/clearwater-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/daytona-beach/",
+      "destination": "/cities/daytona-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/deerfield-beach/",
+      "destination": "/cities/deerfield-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/dunedin/",
+      "destination": "/cities/dunedin/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/dunnellon/",
+      "destination": "/cities/dunnellon/electric-scooters-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/fernandina-beach/",
+      "destination": "/cities/fernandina-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/hialeah/",
+      "destination": "/cities/hialeah/epik-ridez-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/indian-rocks-beach/",
+      "destination": "/cities/indian-rocks-beach/island-marine-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/kissimmee/",
+      "destination": "/cities/kissimmee/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/melbourne/",
+      "destination": "/cities/melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/miramar-beach/",
+      "destination": "/cities/miramar-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/naval-air-station-key-west/",
+      "destination": "/cities/naval-air-station-key-west/island-comfort-mobility/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/navarre/",
+      "destination": "/cities/navarre/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/new-port-richey/",
+      "destination": "/cities/new-port-richey/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/pembroke-park/",
+      "destination": "/cities/pembroke-park/tt-motos-miami-pembroke-park/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/pensacola-beach/",
+      "destination": "/cities/pensacola-beach/the-fun-store/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/sebastian/",
+      "destination": "/cities/sebastian/e-power-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/west-palm-beach/",
+      "destination": "/cities/west-palm-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/scooter-rentals/winter-haven/",
+      "destination": "/cities/winter-haven/zoomx-powersports/",
+      "permanent": true
+    },
+    {
       "source": "/find/top-rated-ebike-rentals-in-florida/",
       "destination": "/find/top-rated/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/altamonte-springs/",
+      "destination": "/cities/altamonte-springs/trek-bicycle-altamonte-springs/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/boca-grande/",
+      "destination": "/cities/boca-grande/gasparilla-adventures-golf-cart-bike-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/bokeelia/",
+      "destination": "/cities/bokeelia/island-bikeworks/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/boynton-beach/",
+      "destination": "/cities/boynton-beach/trek-bike-shop-of-boynton-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/brooksville/",
+      "destination": "/cities/brooksville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/clearwater-beach/",
+      "destination": "/cities/clearwater-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/clermont/",
+      "destination": "/cities/clermont/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/cocoa/",
+      "destination": "/cities/cocoa/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/coral-gables/",
+      "destination": "/cities/coral-gables/no-boundaries-sport-coral-gables/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/daytona-beach-shores/",
+      "destination": "/cities/daytona-beach-shores/blue-coast-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/daytona-beach/",
+      "destination": "/cities/daytona-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/doral/",
+      "destination": "/cities/doral/no-boundaries-sport/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/edgewater/",
+      "destination": "/cities/edgewater/yew-e-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/englewood/",
+      "destination": "/cities/englewood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/estero/",
+      "destination": "/cities/estero/trek-bike-shop-of-estero/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/eustis/",
+      "destination": "/cities/eustis/pure-cycles/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/fort-pierce/",
+      "destination": "/cities/fort-pierce/island-ebikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/gainesville/",
+      "destination": "/cities/gainesville/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/groveland/",
+      "destination": "/cities/groveland/ego-depot/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/hialeah/",
+      "destination": "/cities/hialeah/epik-ridez-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/hobe-sound/",
+      "destination": "/cities/hobe-sound/village-bike/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/hollywood/",
+      "destination": "/cities/hollywood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/homestead/",
+      "destination": "/cities/homestead/homestead-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/indian-harbour-beach/",
+      "destination": "/cities/indian-harbour-beach/bobs-bicycle-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/indian-shores/",
+      "destination": "/cities/indian-shores/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/inverness/",
+      "destination": "/cities/inverness/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/juno-beach/",
+      "destination": "/cities/juno-beach/pedego-electric-bikes-and-e-bikes-in-juno-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/key-largo/",
+      "destination": "/cities/key-largo/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/lake-mary/",
+      "destination": "/cities/lake-mary/trek-bicycle-lake-mary/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/lake-park/",
+      "destination": "/cities/lake-park/on-your-mark-performance-center-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/lake-worth-beach/",
+      "destination": "/cities/lake-worth-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/land-o-lakes/",
+      "destination": "/cities/land-o-lakes/kona-swim-bike-run/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/lauderdale-by-the-sea/",
+      "destination": "/cities/lauderdale-by-the-sea/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/lithia/",
+      "destination": "/cities/lithia/ubc-university-bicycle-center-at-alafia-river-state-park/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/longwood/",
+      "destination": "/cities/longwood/retro-city-cycles-longwood/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/mary-esther/",
+      "destination": "/cities/mary-esther/playtri-fort-walton-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/mexico-beach/",
+      "destination": "/cities/mexico-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/mt-dora/",
+      "destination": "/cities/mt-dora/adrenaline-bike-works/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/navarre/",
+      "destination": "/cities/navarre/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/neptune-beach/",
+      "destination": "/cities/neptune-beach/jax-surf-paddle/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/oakland-park/",
+      "destination": "/cities/oakland-park/epic-cycles-fort-lauderdale/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/panama-city/",
+      "destination": "/cities/panama-city/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/pompano-beach/",
+      "destination": "/cities/pompano-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/ponte-vedra-beach/",
+      "destination": "/cities/ponte-vedra-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/port-st-lucie/",
+      "destination": "/cities/port-st-lucie/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/redington-shores/",
+      "destination": "/cities/redington-shores/rad-bikes-beach-surf-and-rentals/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/royal-palm-beach/",
+      "destination": "/cities/royal-palm-beach/trek-bikes-wellington/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/sanford/",
+      "destination": "/cities/sanford/bicikleta-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/sanibel/",
+      "destination": "/cities/sanibel/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/sebastian/",
+      "destination": "/cities/sebastian/e-power-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/st-george-island/",
+      "destination": "/cities/st-george-island/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/st-pete-beach/",
+      "destination": "/cities/st-pete-beach/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/sunrise/",
+      "destination": "/cities/sunrise/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/tallahassee/",
+      "destination": "/cities/tallahassee/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/tarpon-springs/",
+      "destination": "/cities/tarpon-springs/tarpon-toms-bike-shop/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/tierra-verde/",
+      "destination": "/cities/tierra-verde/capt-yak-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/treasure-island/",
+      "destination": "/cities/treasure-island/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/valrico/",
+      "destination": "/cities/valrico/ajs-bikes-llc/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/watersound/",
+      "destination": "/cities/watersound/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/west-melbourne/",
+      "destination": "/cities/west-melbourne/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/weston/",
+      "destination": "/cities/weston/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/wilton-manors/",
+      "destination": "/cities/wilton-manors/carvelle-bikes/",
+      "permanent": true
+    },
+    {
+      "source": "/find/top-rated/winter-springs/",
+      "destination": "/cities/winter-springs/adventure-cycling/",
       "permanent": true
     },
     {

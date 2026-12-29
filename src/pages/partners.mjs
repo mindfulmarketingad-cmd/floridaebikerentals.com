@@ -156,9 +156,9 @@ ${adSlotScript(site, 1)}
 
 /* ------------------------------------------------------- partner page */
 
-function hoursTable(listing) {
+export function hoursTable(listing) {
   if (!listing.hours || !listing.hours.length) {
-    return '<p class="muted">Opening hours are not published for this business. Call before you travel.</p>';
+    return "";
   }
   return `<table class="hours" data-hours-today>
   <caption class="visually-hidden">Opening hours for ${esc(listing.name)}</caption>
@@ -216,11 +216,12 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
   const listedUnder = (index.categories || [])
     .filter((c) => c.match(listing))
     .map((c) => {
-      const town = c.towns.find((t) => t.city.slug === listing.citySlug && t.ownPage);
+      const town = c.towns.find((t) => t.city.slug === listing.citySlug);
       return town
-        ? { href: town.url, label: `${c.name} in ${listing.city}` }
+        ? { href: town.pageUrl || town.url, label: `${c.name} in ${listing.city}` }
         : { href: c.url, label: `${c.name} in Florida` };
-    });
+    })
+    .filter((item, i, all) => all.findIndex((x) => x.href === item.href) === i);
   const tel = listing.phone ? phoneHref(listing.phone) : "";
   const rankInCity = city && !service ? city.listings.findIndex((l) => l.slug === listing.slug) + 1 : 0;
 
@@ -237,24 +238,24 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
           : ""
       }</p>`,
     },
-    {
-      q: `What are ${listing.name}'s opening hours?`,
-      a: listing.hours && listing.hours.length
-        ? `<p>Published hours are: ${esc(
+    listing.hours && listing.hours.length
+      ? {
+          q: `What are ${listing.name}'s opening hours?`,
+          a: `<p>Published hours are: ${esc(
             listing.hours.map((h) => `${h.day} ${h.hours}`).join("; ")
-          )}. Florida beach town hours change seasonally, so check before you travel.</p>`
-        : `<p>Opening hours are not published for this business, so check before travelling.</p>`,
-    },
-    {
-      q: `How is ${listing.name} rated?`,
-      a: listing.rating
-        ? `<p>${esc(listing.name)} holds ${formatRating(listing.rating)} stars from ${formatReviews(
+          )}. Florida beach town hours change seasonally, so check before you travel.</p>`,
+        }
+      : null,
+    listing.rating
+      ? {
+          q: `How is ${listing.name} rated?`,
+          a: `<p>${esc(listing.name)} holds ${formatRating(listing.rating)} stars from ${formatReviews(
             listing.reviews
           )} Google ${plural(listing.reviews, "review")}${
             rankInCity ? `, which places it number ${rankInCity} of ${city.listings.length} in ${esc(listing.city)}` : ""
-          }. The star breakdown is on this page.</p>`
-        : `<p>This business does not have enough Google reviews to show a star rating yet. That is common for new shops and for businesses that do not ask for reviews — it is not a negative signal on its own.</p>`,
-    },
+          }. The star breakdown is on this page.</p>`,
+        }
+      : null,
     {
       q: service ? `How do I book a repair or service at ${listing.name}?` : `How do I rent from ${listing.name}?`,
       a: `<p>${
@@ -271,15 +272,15 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
           : `visit at ${esc(listing.address || listing.city)}`
       }. ${service ? `${esc(listing.name)} sells and repairs bikes, including e-bikes, but does not rent them. Ask about turnaround time and the price of parts and labour before you drop a bike off.` : "Ask about the price, the deposit and what the rental includes before you pay."}</p>`,
     },
-  ];
+  ].filter(Boolean);
 
   const body = `
 <section class="detail-hero">
   <div class="wrap">
     ${breadcrumbsBare(crumbs)}
-    <div class="detail-hero__title">${logoMark(listing)}<h1>${esc(listing.pageTitle)}</h1></div>
+    <div class="detail-hero__title">${logoMark(listing)}<h1>${esc(listing.seoTitle || listing.pageTitle)}</h1></div>
     <div class="detail-hero__meta">
-      ${listing.rating ? ratingBlock(listing) : '<span>No Google rating yet</span>'}
+      ${listing.rating ? ratingBlock(listing) : ""}
       <span>${esc(listing.address || `${listing.city}, FL`)}</span>
       ${rankInCity ? `<span>Ranked #${rankInCity} of ${city.listings.length} in ${esc(listing.city)}</span>` : ""}
     </div>
@@ -410,11 +411,15 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
       ${tagList(listing.tags, 8)}
     </div>
 
-    <div class="panel">
+    ${
+      listing.hours && listing.hours.length
+        ? `<div class="panel">
       <h2>Opening hours</h2>
       ${hoursTable(listing)}
       <p class="small muted mt-2 mb-0">Seasonal hours change often in Florida. Call to confirm.</p>
-    </div>
+    </div>`
+        : ""
+    }
 
     ${
       listing.rating

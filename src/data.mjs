@@ -518,22 +518,104 @@ export function isIndexableListing(l) {
   );
 }
 
+/** True when this shop has at least one stored Google review with written text. */
+export function hasWrittenReviews(l) {
+  return (l.googleReviews || []).some((r) => r && String(r.text || "").trim());
+}
+
 /**
  * Whether a review page is worth putting in Google's index.
  *
- * The page's only content is the shop's Google review record. Written reviews
- * are enough on their own. Without them, the same review-count line used for
- * listing pages (INDEX_LISTING_MIN_REVIEWS) decides: a real rating history and
- * star breakdown can stand alone, and a page with almost no review data stays
- * live but `noindex, follow`. Hours and a website are not part of this page,
- * so they are not part of the rule.
+ * A review URL is unique only when it quotes real written reviews. Rating,
+ * hours, address and services already live on the shop listing, so a review
+ * page without quoted text is thin and stays live at 200 with `noindex, follow`.
+ * Nothing on the page is invented: missing fields are omitted.
  */
 export function isIndexableReview(l) {
-  const written = (l.googleReviews || []).some((r) => r && String(r.text || "").trim());
-  if (written) return true;
-  const scores = l.scores || {};
-  const hasBreakdown = [1, 2, 3, 4, 5].some((n) => scores[String(n)] > 0);
-  return (l.reviews || 0) >= INDEX_LISTING_MIN_REVIEWS && Boolean(l.rating || hasBreakdown);
+  return hasWrittenReviews(l);
+}
+
+/** Share of listings two sets have in common, from 0 (none) to 1 (identical). */
+export function listingJaccard(a, b) {
+  const left = new Set((a || []).map((l) => l.slug));
+  const right = new Set((b || []).map((l) => l.slug));
+  if (!left.size && !right.size) return 1;
+  let inter = 0;
+  for (const slug of left) if (right.has(slug)) inter += 1;
+  const union = left.size + right.size - inter;
+  return union ? inter / union : 0;
+}
+
+/** Town category pages at or above this overlap are treated as near-duplicates. */
+export const HEAVY_LISTING_OVERLAP = 0.8;
+
+/**
+ * Drop thin and near-duplicate /find/<category>/<town>/ pages.
+ *
+ * A town page with 0-1 listings repeats the shop or the town hub, so it 301s
+ * there. /find/ebike-rentals/<town>/ and /find/ebike-shops/<town>/ 301 the
+ * shops URL to the rentals URL when their listings overlap heavily; the
+ * rentals page is the canonical because this directory is for rentals.
+ * Distinct listing sets stay as their own pages.
+ */
+export function collapseDuplicateTownPages(categories) {
+  const redirects = [];
+  const liveUrl = (town) => (town.ownPage ? town.url : town.redirectTo);
+
+  for (const cat of categories) {
+    for (const town of cat.towns) {
+      town.pageUrl = town.url;
+      if (town.listings.length > 1) continue;
+      town.ownPage = false;
+      town.indexable = false;
+      town.redirectTo = town.city.url;
+      town.pageUrl = town.redirectTo;
+      redirects.push({ source: town.url, destination: town.redirectTo });
+    }
+  }
+
+  const rentals = categories.find((c) => c.slug === "ebike-rentals");
+  const shops = categories.find((c) => c.slug === "ebike-shops");
+  if (rentals && shops) {
+    const rentalsByTown = new Map(rentals.towns.map((t) => [t.city.slug, t]));
+    for (const shopTown of shops.towns) {
+      const rentalTown = rentalsByTown.get(shopTown.city.slug);
+      if (!rentalTown || !shopTown.ownPage) continue;
+      if (listingJaccard(rentalTown.listings, shopTown.listings) < HEAVY_LISTING_OVERLAP) continue;
+      const destination = liveUrl(rentalTown);
+      if (!destination || destination === shopTown.url) continue;
+      if (!shopTown.ownPage && shopTown.redirectTo === destination) continue;
+      shopTown.ownPage = false;
+      shopTown.indexable = false;
+      shopTown.redirectTo = destination;
+      shopTown.pageUrl = destination;
+      redirects.push({ source: shopTown.url, destination });
+    }
+  }
+
+  // One source, one hop: a shops page that first pointed at a 1-listing rentals
+  // URL now points at that rentals page's own destination.
+  const bySource = new Map();
+  for (const rule of redirects) bySource.set(rule.source, rule.destination);
+  for (const rule of redirects) {
+    const hopped = bySource.get(rule.destination);
+    if (hopped) rule.destination = hopped;
+  }
+  for (const cat of categories) {
+    for (const town of cat.towns) {
+      if (town.redirectTo && bySource.get(town.redirectTo)) {
+        town.redirectTo = bySource.get(town.redirectTo);
+        town.pageUrl = town.redirectTo;
+      }
+    }
+  }
+
+  const seen = new Set();
+  return redirects.filter((rule) => {
+    if (rule.source === rule.destination || seen.has(rule.source)) return false;
+    seen.add(rule.source);
+    return true;
+  });
 }
 
 /** Groups listings into the collections every page type needs. */
@@ -617,11 +699,15 @@ export function buildIndex(listings) {
     return { ...cat, url: `/find/${cat.slug}/`, listings: matched, towns };
   }).filter((c) => c.listings.length >= MIN_CATEGORY_LISTINGS);
 
-  // Each town page links to its own slice of every category.
+  const categoryRedirects = collapseDuplicateTownPages(categories);
+
+  // Each town page links to its own slice of every category. Redirected
+  // duplicates are omitted so internal links land on the canonical URL.
   for (const city of [...cities.values(), ...thinCities]) city.categories = [];
   for (const cat of categories) {
     for (const town of cat.towns) {
-      if (town.ownPage) town.city.categories.push({ category: cat, url: town.url, count: town.listings.length });
+      if (!town.ownPage) continue;
+      town.city.categories.push({ category: cat, url: town.url, count: town.listings.length });
     }
   }
 
@@ -631,6 +717,7 @@ export function buildIndex(listings) {
     regions: Array.from(regions.values()).sort((a, b) => b.listings.length - a.listings.length),
     regionsBySlug: regions,
     categories,
+    categoryRedirects,
     thinCities: thinCities.sort((a, b) => a.slug.localeCompare(b.slug)),
   };
 }

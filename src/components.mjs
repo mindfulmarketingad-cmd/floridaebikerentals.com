@@ -96,8 +96,6 @@ export function summaryFor(listing) {
     );
   } else if (listing.rating) {
     bits.push(`Its first few Google reviews average ${r} stars`);
-  } else {
-    bits.push("It doesn't have enough Google reviews for a star rating yet");
   }
 
   // A sales/repair-only shop does not rent, so its scooter facet means repairs.
@@ -109,7 +107,6 @@ export function summaryFor(listing) {
 
   if (f.has("open-7")) bits.push(f.has("early") ? "It's open every day, from 9 AM or earlier" : "It's open seven days a week");
   else if (f.has("sunday")) bits.push("It opens on Sundays");
-  else if (!(listing.hours || []).length) bits.push("It doesn't post opening hours, so call before you go");
 
   if (bits.length < 3 && listing.neighborhood && listing.neighborhood !== listing.city) {
     bits.push(`You'll find it in ${listing.neighborhood}`);

@@ -139,7 +139,7 @@ export function stars(rating) {
 }
 
 export function ratingBlock(listing) {
-  if (!listing.rating) return '<span class="rating rating--none muted small">No Google rating yet</span>';
+  if (!listing.rating) return "";
   return (
     `<span class="rating">${stars(listing.rating)}` +
     `<span>${formatRating(listing.rating)}</span>` +

@@ -93,7 +93,7 @@ export function findHub(site, { index, stats }) {
   const body = `
 ${findHero({
   crumbs: [HOME_CRUMB, FIND_CRUMB],
-  h1: "Find Bike & E-Bike Rentals in Florida",
+  h1: "Find E-Bike Rentals in Florida by Category",
   lead: `Choose what you need, and we will show you every Florida shop that offers it, ranked by Google rating and review count. ${stats.total} shops across ${stats.cities} towns.`,
   scene,
   index,
@@ -209,7 +209,7 @@ ${findHero({
     <ul class="pagelink-cloud">${towns
       .map(
         (t) =>
-          `<li><a href="${attr(t.url)}">${esc(t.city.name)} <span class="count">${t.listings.length}</span></a></li>`
+          `<li><a href="${attr(t.pageUrl || t.url)}">${esc(t.city.name)} <span class="count">${t.listings.length}</span></a></li>`
       )
       .join("")}</ul>
   </div>

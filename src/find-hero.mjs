@@ -31,7 +31,7 @@ export function destinationOptions(index, currentUrl, category = null) {
   const townUrl = (city) => {
     if (!category) return city.url;
     const town = category.towns.find((t) => t.city.slug === city.slug);
-    return town ? town.url : null;
+    return town ? town.pageUrl || town.url : null;
   };
 
   const regions = [...index.regions]

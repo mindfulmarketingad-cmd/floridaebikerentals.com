@@ -25,7 +25,7 @@ ${breadcrumbs([HOME_CRUMB, SEARCH_CRUMB])}
   <div class="wrap">
     <div class="section__head">
       <span class="eyebrow">Search hub</span>
-      <h1>Search Florida E-Bike Rentals</h1>
+      <h1>Search Florida E-Bike Rentals - Shops, Towns and Guides</h1>
       <p>One box across every page on the site — ${esc(String(stats.total))} partner listings,
       ${esc(String(stats.cities))} town pages, review breakdowns and guides.</p>
     </div>

@@ -81,10 +81,10 @@ ${breadcrumbs(crumbs)}
   <div class="wrap">
     <div class="section__head">
       <span class="eyebrow">Shop</span>
-      <h1>E-Bike Gear Worth Owning</h1>
+      <h1>${empty ? "Shop E-Bike Gear for Florida Riding" : `Shop E-Bike Gear - ${products.length} Products for Florida Riding`}</h1>
       <p>${
         empty
-          ? "Kit we rate for riding in Florida - bikes, helmets, locks, child seats and the accessories that make a long, hot ride comfortable. Products are being added to this section now."
+          ? "Kit we rate for riding in Florida: bikes, helmets, locks, child seats and the accessories that make a long, hot ride comfortable."
           : `${products.length} ${plural(products.length, "product")} across ${byCategory.length} ${plural(
               byCategory.length,
               "category",

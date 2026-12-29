@@ -196,7 +196,7 @@ const heroFirst=await page.evaluate(()=>{
 });
 const statRows=await page.$$eval(".stat-row,.stats,.statrow",n=>n.length);
 ok(`Daytona page: "${dTitle}" / H1 "${dH1}"`,
-   /^Bike & E-Bike Rentals in Daytona Beach, FL \(\d+ Shops?\)$/.test(dTitle) && dH1==="Rent an Electric Bike in Daytona Beach, Florida");
+   /^Bike & E-Bike Rentals in Daytona Beach, FL \(\d+ Shops?\)$/.test(dTitle) && dH1==="Bike & E-Bike Rentals in Daytona Beach, Florida");
 ok(`Daytona page opens on the title + search bar, "Where" preset to "${where}", no stat callouts`,
    heroFirst && where==="Daytona Beach" && statRows===0);
 
@@ -301,14 +301,20 @@ await page.close();
   const toReviews=await page.$('a[href="/reviews/bike-man-bike-rentals/"]');
   ok(`partner page carries the star breakdown (${bars} rows), is indexable, links to its review page, and marks up no third-party rating`,
      bars===5 && /^index/.test(robots) && !/aggregateRating/.test(ld) && !!toReviews);
-  await page.goto("http://localhost:8099/reviews/bike-man-bike-rentals/",{waitUntil:"domcontentloaded"});
+  await page.goto("http://localhost:8099/reviews/rideit-electric-bike-rentals-sales/",{waitUntil:"domcontentloaded"});
   const reviewBars=(await page.$$(".score-bars .row")).length;
   const reviewCanon=await page.getAttribute('link[rel="canonical"]',"href");
-  const toListing=await page.$('a[href="/cities/key-west/bike-man-bike-rentals/"]');
+  const toListing=await page.$('a[href="/cities/santa-rosa-beach/rideit-electric-bike-rentals-sales/"]');
   const reviewRobots=await page.getAttribute('meta[name="robots"]',"content");
   const hours=await page.$("table.hours");
-  ok("live review page is a 200, indexable, shows the star breakdown, and links to the listing",
-     reviewBars===5 && reviewCanon.endsWith("/reviews/bike-man-bike-rentals/") && !!toListing && /^index/.test(reviewRobots) && !hours);
+  const reviewHtml=await page.content();
+  ok("quoted review page is a 200, indexable, shows the star breakdown, hours and listing link, and no placeholder copy",
+     reviewBars===5 && reviewCanon.endsWith("/reviews/rideit-electric-bike-rentals-sales/") && !!toListing && /^index/.test(reviewRobots) && !!hours && !/No written Google reviews are stored/.test(reviewHtml));
+  await page.goto("http://localhost:8099/reviews/bike-man-bike-rentals/",{waitUntil:"domcontentloaded"});
+  const thinReviewRobots=await page.getAttribute('meta[name="robots"]',"content");
+  const thinReviewHtml=await page.content();
+  ok("review page without written reviews stays live, noindex, and shows real shop facts",
+     /^noindex/.test(thinReviewRobots) && /Bike Man Bike Rentals/.test(thinReviewHtml) && /Opening hours/.test(thinReviewHtml) && !/No written Google reviews are stored/.test(thinReviewHtml) && !reviewLocs.some(u=>u.includes("/reviews/bike-man-bike-rentals/")));
   await page.goto("http://localhost:8099/reviews/",{waitUntil:"domcontentloaded"});
   const tableRows=await page.$$eval("table.reviews-table tbody tr",n=>n.length);
   const footerReviews=await page.$('footer a[href="/reviews/"]');
@@ -322,7 +328,13 @@ await page.close();
      /<meta name="robots" content="noindex/.test(thinHtml) &&
      !reviewLocs.some(u=>u.includes("/reviews/grit-bike-lab/")) &&
      quoted.includes("Melany L.") && quoted.includes("Had the best time!") &&
-     quoted.includes('href="/cities/santa-rosa-beach/rideit-electric-bike-rentals-sales/"'));
+     quoted.includes('href="/cities/santa-rosa-beach/rideit-electric-bike-rentals-sales/"') &&
+     !/No written Google reviews are stored/.test(quoted) && !/No written Google reviews are stored/.test(thinHtml));
+  const shopsDup=vercel.find(r=>r.source==="/find/ebike-shops/santa-rosa-beach/");
+  ok("near-duplicate Santa Rosa Beach e-bike shops town page 301s to the rentals page and is not built",
+     shopsDup && shopsDup.destination==="/find/ebike-rentals/santa-rosa-beach/" && shopsDup.permanent &&
+     !has(DIST+"/find/ebike-shops/santa-rosa-beach/index.html") &&
+     has(DIST+"/find/ebike-rentals/santa-rosa-beach/index.html"));
 
   let personas=0;
   const walk=(d)=>{for(const e of readdirSync(d,{withFileTypes:true})){const f=d+"/"+e.name;
@@ -405,7 +417,7 @@ await page.close();
   await page.goto("http://localhost:8099/cities/daytona-beach/",{waitUntil:"load"});
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await page.waitForTimeout(600);
   const imgs=await page.$$eval("main img",n=>n.map(i=>({src:i.getAttribute("src"),w:i.clientWidth,nw:i.naturalWidth,ok:i.complete&&i.naturalWidth>0})));
-  const remote=imgs.filter(i=>/^https?:/.test(i.src));
+  const remote=imgs.filter(i=>/^https?:/.test(i.src) && !/tripadvisor\.com|viator\.com/.test(i.src));
   const broken=imgs.filter(i=>!i.ok);
   const stretched=imgs.filter(i=>i.nw && !/\.svg$/.test(i.src) && i.w>i.nw*1.05);
   ok(`Daytona page: ${imgs.length} images, ${remote.length} hotlinked, ${broken.length} broken, ${stretched.length} upscaled`,
@@ -541,8 +553,10 @@ await page.close();
     if(fs.statSync(p).isDirectory()) { if(!p.includes("/cities/")||p.split("/").length<8) walk(p); }
     else if(f==="index.html"){ const h=fs.readFileSync(p,"utf8"); if(h.includes("<body data-redirect>")) continue; pages++;
       for(const re of [/<title>([^<]*)<\/title>/,/<h1[^>]*>([\s\S]*?)<\/h1>/]){ const m=h.match(re); if(!m) continue;
-        const words=m[1].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").split(/\s+/);
+        const words=m[1].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').split(/\s+/);
         words.forEach((w,i)=>{ const b=w.replace(/^[^A-Za-z]+/,""); const bare=b.toLowerCase().replace(/[^a-z]/g,"");
+          if(/^\d+(st|nd|rd|th)$/i.test(w.replace(/[^A-Za-z0-9]/g,""))) return;
+          if(/^['"]/.test(w)) return;
           if(/^[a-z]/.test(b) && !(small.has(bare)&&i>0&&i<words.length-1) && !/[@/]|\.\w/.test(b) && !/^[a-z]+[A-Z]/.test(b)) bad.add(p.replace(DIST,"")); }); } } } })(DIST);
   ok(`title case: ${pages} page titles and H1s checked (listing pages keep shop names as written), ${bad.size} with a lowercase word${bad.size?": "+[...bad].slice(0,3).join(", "):""}`, bad.size===0);
 }

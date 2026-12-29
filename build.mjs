@@ -73,11 +73,14 @@ let redirectsBySource = new Map();
  */
 function resolveLinks(html) {
   if (!redirectsBySource.size) return html;
-  return html.replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (match, path, rest = "") => {
+  const rewrite = (match, attrName, path, rest = "") => {
     const to = redirectsBySource.get(path);
     if (!to) return match;
-    return `href="${to}${to.includes("#") ? "" : rest}"`;
-  });
+    return `${attrName}="${to}${to.includes("#") ? "" : rest}"`;
+  };
+  return html
+    .replace(/href="(\/[^"#?]*)([#?][^"]*)?"/g, (match, path, rest = "") => rewrite(match, "href", path, rest))
+    .replace(/value="(\/[^"#?]*)([#?][^"]*)?"/g, (match, path, rest = "") => rewrite(match, "value", path, rest));
 }
 
 /** Every page's H1 in Title Case, text only (tags and attributes untouched). */

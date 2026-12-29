@@ -4,10 +4,11 @@ import {
 import { page, breadcrumbs, breadcrumbsBare, breadcrumbSchema } from "../layout.mjs";
 import {
   scoreBars, adSlot, adSlotScript, ADSENSE_INLINE, statRow, itemListSchema, logoMark, photo,
+  summaryFor, tagList,
 } from "../components.mjs";
 import { isIndexableReview, reviewUrl } from "../data.mjs";
 import { photoFor, secondPhotoFor, figure, banner, sceneForRegion } from "../images.mjs";
-import { reviewsPanel } from "./partners.mjs";
+import { reviewsPanel, hoursTable } from "./partners.mjs";
 
 const HOME_CRUMB = { href: "/", label: "Home" };
 const REVIEWS_CRUMB = { href: "/reviews/", label: "Reviews" };
@@ -17,13 +18,14 @@ export function reviewMetaDescription(listing) {
   const written = (listing.googleReviews || []).filter((r) => r && String(r.text || "").trim()).length;
   const rating = listing.rating
     ? `${formatRating(listing.rating)} stars from ${formatReviews(listing.reviews)} Google reviews`
-    : "no published Google star rating";
+    : `${listing.city} shop listing`;
   const quote = written ? ` ${formatReviews(written)} written ${plural(written, "review")} quoted here.` : "";
-  let text = `Reviews of ${listing.name} in ${listing.city}, FL: ${rating}.${quote}`;
+  const where = listing.address ? ` ${listing.address}.` : "";
+  let text = `${listing.name} reviews in ${listing.city}, FL: ${rating}.${quote}${where}`;
   if (text.length <= 160) return text;
-  text = `Reviews of ${shortName(listing.name, 72)} in ${listing.city}, FL: ${rating}.${quote}`;
+  text = `${shortName(listing.name, 72)} reviews in ${listing.city}, FL: ${rating}.${quote}`;
   if (text.length <= 160) return text;
-  return clamp(`Reviews of ${shortName(listing.name, 42)} in ${listing.city}: ${rating}.`, 158);
+  return clamp(`${shortName(listing.name, 42)} reviews in ${listing.city}, FL: ${rating}.`, 158);
 }
 
 function googleAnchor(listing, label) {
@@ -79,7 +81,7 @@ ${breadcrumbs(crumbs)}
   <div class="wrap">
     <div class="section__head">
       <span class="eyebrow">Google reviews</span>
-      <h1>Florida E-Bike Rental Reviews</h1>
+      <h1>Florida E-Bike Rental Reviews - ${esc(String(stats.total))} Shops</h1>
       <p>${esc(String(stats.total))} shops across ${esc(String(stats.cities))} Florida towns. ${esc(
         formatReviews(stats.reviews)
       )} Google reviews in total, average rating ${esc(stats.avgRating)}. ${esc(
@@ -198,8 +200,7 @@ function ratingPanel(listing) {
   const listingAnchor = `<a href="${attr(listing.url)}">${esc(listing.name)} listing</a>`;
   if (!listing.rating && !bars) {
     return `<div class="panel">
-      <h2>Google rating</h2>
-      <p>Google has not published a star rating for ${esc(listing.name)}.</p>
+      <h2>Shop listing</h2>
       <p class="mb-0">${listingAnchor}${google ? ` · ${google}` : ""}</p>
     </div>`;
   }
@@ -216,15 +217,31 @@ function ratingPanel(listing) {
     </div>`;
 }
 
-function emptyReviews(listing) {
-  const google = googleAnchor(listing, "See the reviews on Google");
-  const rating = listing.rating
-    ? ` The public rating is ${formatRating(listing.rating)} stars from ${formatReviews(listing.reviews)} ${plural(listing.reviews, "review")}.`
-    : " Google has not published a star rating for this shop.";
-  return `<section class="panel mt-2" id="reviews">
-      <h2>What Riders Say About ${esc(listing.name)}</h2>
-      <p>No written Google reviews are stored for ${esc(listing.name)}.${rating}</p>
-      <p class="mb-0"><a href="${attr(listing.url)}">See the ${esc(listing.name)} listing</a>${google ? ` · ${google}` : ""}</p>
+function shopFacts(listing) {
+  const hours = hoursTable(listing);
+  const tags = tagList(listing.tags, 8);
+  const about = (listing.about || [])
+    .filter((g) => g && g.items && g.items.length)
+    .slice(0, 4)
+    .map((g) => `<li><strong>${esc(g.group)}:</strong> ${esc(g.items.join(", "))}</li>`)
+    .join("");
+  return `<section class="panel mt-2" id="shop-facts">
+      <h2>${esc(listing.name)} in ${esc(listing.city)}</h2>
+      <p>${esc(summaryFor(listing))}</p>
+      <dl class="datalist">
+        <div><dt>Address</dt><dd>${esc(listing.address || `${listing.city}, FL`)}</dd></div>
+        ${listing.phone ? `<div><dt>Phone</dt><dd>${esc(listing.phone)}</dd></div>` : ""}
+        ${listing.neighborhood && listing.neighborhood !== listing.city ? `<div><dt>Area</dt><dd>${esc(listing.neighborhood)}</dd></div>` : ""}
+        ${listing.type ? `<div><dt>Category</dt><dd>${esc(listing.type)}</dd></div>` : ""}
+      </dl>
+      ${tags}
+      ${about ? `<ul class="mt-2">${about}</ul>` : ""}
+      ${
+        hours
+          ? `<h3 class="mt-2">Opening hours</h3>${hours}<p class="small muted mt-2 mb-0">Hours come from the shop's public Google profile. Call to confirm.</p>`
+          : ""
+      }
+      <p class="mt-2 mb-0"><a href="${attr(listing.url)}">${esc(listing.name)} listing, hours and directions</a></p>
     </section>`;
 }
 
@@ -248,7 +265,7 @@ export function reviewPage(site, listing, { index }) {
     ${breadcrumbsBare(crumbs)}
     <div class="detail-hero__title">${logoMark(listing)}<h1>${esc(listing.name)} Reviews</h1></div>
     <div class="detail-hero__meta">
-      ${listing.rating ? ratingBlock(listing) : "<span>No Google rating yet</span>"}
+      ${listing.rating ? ratingBlock(listing) : ""}
       <span>${esc(listing.address || `${listing.city}, FL`)}</span>
     </div>
     <p class="detail-hero__biz"><a class="btn btn--outline-light" href="${attr(listing.url)}">Shop listing</a> ${googleBtn}</p>
@@ -258,12 +275,9 @@ export function reviewPage(site, listing, { index }) {
 <div class="wrap detail-layout">
   <div>
     ${heroMedia(listing)}
-    ${quotes || emptyReviews(listing)}
-    ${
-      quotes
-        ? `<p class="mt-2"><a class="btn btn--blue" href="${attr(listing.url)}">${esc(listing.name)} listing</a></p>`
-        : ""
-    }
+    ${quotes}
+    ${shopFacts(listing)}
+    <p class="mt-2"><a class="btn btn--blue" href="${attr(listing.url)}">${esc(listing.name)} listing</a></p>
     ${extraImage(listing)}
     ${adSlot(site, "")}
   </div>

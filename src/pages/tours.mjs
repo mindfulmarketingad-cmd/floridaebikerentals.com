@@ -241,7 +241,7 @@ export function toursHub(site, tours, { index }) {
 ${breadcrumbs(crumbs)}
 <section class="section tours-hero">
   <div class="wrap">
-    <h1>Florida E-Bike Tours &amp; Experiences</h1>
+    <h1>E-Bike Tours in Florida</h1>
     <p class="lead">Guided e-bike rides, bike tours, boat trips, kayak outings and airboat runs in ${tours.cities.length} Florida
     cities, ${n} in all. Filter by city, type, price, length and rating, then book on Viator. Prefer to ride on your own? Our
     <a href="/cities/">city rental guides</a> list the local shops instead.</p>
@@ -421,7 +421,7 @@ export function tourCityPage(site, group, tours, { index, blog = [], hubEntries 
 ${breadcrumbs(crumbs)}
 <article class="section tour-article">
   <div class="wrap wrap-narrow">
-    <h1>${esc(h1)}</h1>
+    <h1>${esc(h1.length <= 70 ? h1 : h1.replace(/: .*$/, ""))}</h1>
     <p class="tour-article__updated">Last updated ${esc(updated)} &middot; prices and ratings from Viator</p>
     <figure class="tour-article__hero">${top ? tourImg(top, { eager: true }) : ""}<figcaption>${esc(top.name)}, our top pick in ${esc(group.name)}</figcaption></figure>
     <p class="lead">${esc(hook)}</p>

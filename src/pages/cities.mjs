@@ -34,7 +34,7 @@ export function citiesHub(site, { index, stats }) {
   const body = `
 ${findHero({
   crumbs: [HOME_CRUMB, CITIES_CRUMB],
-  h1: "Florida Cities With Bike & E-Bike Rentals",
+  h1: "Florida Bike Rentals by City",
   lead: `We list ${stats.total} rental shops in ${townTotal} Florida towns. Search for your town, or tap it on the map below to see its shops ranked.`,
   scene: photoFor("cities"),
   index,
@@ -151,7 +151,7 @@ export function cityPage(site, city, { index, townNotes, blog = [], cityTypeList
   // Search Console shows people search "electric bike rental(s) <town>" far more than
   // anything with "near me" and a town name, so the title leads with that phrase
   // and the H1 carries the "rent an electric bike in <town>" form.
-  const h1 = `Rent an Electric Bike in ${city.name}, Florida`;
+  const h1 = `Bike & E-Bike Rentals in ${city.name}, Florida`;
   const facts = townFacts(city, local);
   // The owner's format for town descriptions: "[count] [what the town offers] in [town], Florida. Browse ...".
   const offered = offerings(local);

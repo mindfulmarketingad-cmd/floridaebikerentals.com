@@ -99,7 +99,7 @@ export function businessPage(site, { listings }) {
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Businesses</li></ol></nav>
     <span class="eyebrow">For e-bike rental shops</span>
-    <h1>Get more leads and customers to your e-bike shop</h1>
+    <h1>How to Get More Leads &amp; Customers to Your E-Bike Shop</h1>
     <p class="biz-hero__lead">Riders across Florida use our site to find a rental, then call our rental line. Priority caller
     status puts your shop first in line for every call in your region, for ${esc(offer.price)} a ${esc(offer.period)}.
     Shops can add an additional 3 to 5 leads a month, depending on their region.</p>
