@@ -384,6 +384,8 @@ export function singleMap(listing) {
 </div>`;
 }
 
+export { listingMinimap, whereToStay, hasListingLocation } from "./stay22.mjs";
+
 /* ------------------------------------------------------- star breakdown */
 
 /** Bar chart of a shop's Google reviews by star, from its public profile. */

@@ -4,7 +4,7 @@ import {
 } from "../util.mjs";
 import { page, breadcrumbs, breadcrumbsBare, breadcrumbSchema } from "../layout.mjs";
 import { contactButtons, isServiceOnly,
-  scoreBars, listicle, mapPanel, singleMap, faqBlock, faqSchema, linkCard, linkCloud, statRow, photo,
+  scoreBars, listicle, mapPanel, listingMinimap, whereToStay, faqBlock, faqSchema, linkCard, linkCloud, statRow, photo,
   adSlot, adSlotScript, ADSENSE_INLINE, itemListSchema, localBusinessSchema, tagList,
   summaryFor, metaDescriptionFor, logoMark,
 } from "../components.mjs";
@@ -341,9 +341,9 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
     ${featureGroups(listing) ? `<div class="panel mt-2"><h2>Services and features</h2>${featureGroups(listing)}</div>` : ""}
 
     ${
-      // The heading only earns its place when there is a map under it.
-      singleMap(listing)
-        ? `<h2 class="mt-3">Where to find ${esc(listing.name)}</h2>${singleMap(listing)}`
+      // Keyless Google Maps embed, independent of the site-wide Leaflet flag.
+      listingMinimap(listing)
+        ? `<h2 class="mt-3">Where to find ${esc(listing.name)}</h2>${listingMinimap(listing)}`
         : ""
     }
 
@@ -377,6 +377,8 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
         )
         .join("")}
     </div>
+
+    ${whereToStay(listing)}
   </div>
 
   <aside class="sidebar">
@@ -460,6 +462,10 @@ ${adSlotScript(site, 1)}
     ogType: "business.business",
     ogImage: listing.photo || sceneForRegion(listing.regionSlug).og || sceneForRegion(listing.regionSlug).src,
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE] : [],
+    embeds: [
+      ...(listingMinimap(listing) ? ["googlemaps"] : []),
+      ...(whereToStay(listing) ? ["stay22"] : []),
+    ],
     schema: [breadcrumbSchema(site, crumbs), localBusinessSchema(site, listing), faqSchema(faqs)],
   });
 }

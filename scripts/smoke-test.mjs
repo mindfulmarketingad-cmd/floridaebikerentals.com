@@ -412,6 +412,18 @@ await page.close();
   await page.goto("http://localhost:8099/cities/key-west/bike-man-bike-rentals/",{waitUntil:"load"});
   const lp=await page.evaluate(()=>({crumbs:[...document.querySelectorAll(".crumbs a, nav[aria-label=Breadcrumb] a")].map(a=>a.getAttribute("href"))}));
   ok("listing page breadcrumb runs Home > Cities > Key West", lp.crumbs.includes("/cities/") && lp.crumbs.includes("/cities/key-west/"));
+  const listingHtml=await page.content();
+  const stayCta=await page.$('#where-to-stay a[rel="sponsored nofollow noopener"]');
+  ok("listing page has a lazy minimap, Get directions, and a Stay22 Where to Stay section after the listing",
+     /<iframe[^>]*class="listing-map__embed"[^>]*loading="lazy"/.test(listingHtml) &&
+     /Map of Bike Man Bike Rentals in Key West, FL/.test(listingHtml) &&
+     />Get directions</.test(listingHtml) &&
+     /id="where-to-stay"/.test(listingHtml) &&
+     /Where to Stay Near Bike Man Bike Rentals/.test(listingHtml) &&
+     /stay22\.com\/embed\/gm\?[^"]*aid=mindfulmarketingagen/.test(listingHtml) &&
+     /campaign=listing_page/.test(listingHtml) &&
+     !!stayCta &&
+     listingHtml.indexOf("About Bike Man Bike Rentals") < listingHtml.indexOf('id="where-to-stay"'));
 
   // No listing image anywhere is hotlinked or drawn wider than its file
   await page.goto("http://localhost:8099/cities/daytona-beach/",{waitUntil:"load"});

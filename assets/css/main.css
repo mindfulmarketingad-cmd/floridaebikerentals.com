@@ -1123,6 +1123,35 @@ a, button, summary, label, .slide { -webkit-tap-highlight-color: rgba(47, 99, 23
 .map-panel--open .map { height: clamp(360px, 58vh, 560px); }
 .map-caption { margin-top: .5rem; }
 
+/* Listing minimap: reserved height so the lazy iframe cannot shift the page. */
+.listing-map { margin: 0 0 1.5rem; }
+.listing-map__frame {
+  position: relative; width: 100%; height: 240px; min-height: 240px;
+  border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden;
+  background: var(--blue-50); box-shadow: var(--shadow-s);
+}
+.listing-map__embed { display: block; width: 100%; height: 240px; border: 0; background: var(--blue-50); }
+.listing-map__meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem;
+  margin: .65rem 0 0; font-size: .92rem; color: var(--ink-soft);
+}
+.listing-map__meta a { font-weight: 700; }
+
+/* Stay22 lodging map, after the listing itself. */
+.where-to-stay { margin: 2rem 0 0; }
+.where-to-stay__frame {
+  position: relative; width: 100%; height: 420px; min-height: 420px;
+  border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden;
+  background: var(--blue-50); box-shadow: var(--shadow-s);
+}
+.where-to-stay__embed { display: block; width: 100%; height: 420px; border: 0; background: var(--blue-50); }
+.where-to-stay__cta { margin: 1rem 0 .5rem; }
+.where-to-stay__note { margin: 0; }
+@media (max-width: 560px) {
+  .listing-map__frame, .listing-map__embed { height: 220px; min-height: 220px; }
+  .where-to-stay__frame, .where-to-stay__embed { height: 360px; min-height: 360px; }
+}
+
 
 /* A region illustration standing in for a shop with no photo. */
 img.is-illustration { object-fit: cover; object-position: 50% 72%; }

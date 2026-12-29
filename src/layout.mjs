@@ -116,6 +116,8 @@ function sha256(text) {
    hostname without anyone editing a list. */
 const EMBED_HOSTS = {
   ridewithgps: { frame: ["https://ridewithgps.com"] },
+  googlemaps: { frame: ["https://www.google.com", "https://maps.google.com"] },
+  stay22: { frame: ["https://www.stay22.com", "https://*.stay22.com"] },
 };
 
 /** Origin of the configured tile provider, for img-src. */
