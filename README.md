@@ -206,12 +206,20 @@ matters for a listing that already ranks, add a redirect in your host config.
   `noindex` so an empty page is never submitted to Google. It becomes indexable automatically as
   soon as the first product is added. `affiliateDisclosure` in the same file is printed on every
   shop page.
+- **Listing minimaps and Stay22.** Each shop page (`/cities/<town>/<shop>/`) embeds a small
+  lazy-loaded Google Maps iframe pinned on that listing's own coordinates, or its street address
+  when coordinates are missing, plus a Get directions link. After the listing content, a
+  "Where to Stay Near [shop]" section loads a Stay22 map (`aid=mindfulmarketingagen`,
+  `campaign=listing_page`) and an Allez booking link. Both iframes sit in reserved-height frames
+  so they do not shift the layout. Listings with neither coordinates nor an address skip both
+  blocks. These embeds do not turn the site-wide Leaflet maps back on.
+
 - **Maps — currently switched off.** `data/site.json` → `map.enabled` is `false`, which removes
   every map site-wide: no map markup, no pin payload, no toggle buttons, no tile host in the CSP
   and no `data-tile-*` attributes on `<body>`. Headings that only existed to introduce a map
-  (the homepage "The map" block, the "Where to find X" heading on partner pages) check the same
-  flag, so nothing is left stranded. Setting it back to `true` restores all of it with no other
-  change — the library and the renderers below are all still in place.
+  (the homepage "The map" block) check the same flag, so nothing is left stranded. Setting it
+  back to `true` restores all of it with no other change — the library and the renderers below
+  are all still in place. Listing-page minimaps above are separate and stay on either way.
 
   The rest of this entry describes what returns when it is switched back on.
 
