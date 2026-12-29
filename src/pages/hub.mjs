@@ -263,8 +263,7 @@ ${
               })
             )
             .join("")}</div>`
-        : `<p class="muted">Guides are being added to this section. In the meantime, start with the
-           <a href="/blog/">main guides</a> or find a shop on the <a href="/find/">find pages</a>.</p>`
+        : `<p class="muted">Start with the <a href="/blog/">main guides</a> or find a shop on the <a href="/find/">find pages</a>.</p>`
     }
   </div>
 </section>`
@@ -349,7 +348,7 @@ export function contentEntry(site, hub, entry, ctx) {
 <section class="post-head">
   <div class="wrap wrap-narrow">
     ${breadcrumbs(crumbs).replace('<div class="wrap">', "<div>")}
-    <h1>${esc(entry.title)}</h1>
+    <h1>${esc(entry.metaTitle || entry.title)}</h1>
     <p class="lede muted">${esc(entry.description)}</p>
     ${isType ? quickFind(ctx.index, { type: finderType(entry), heading: `Find ${/^[aeiou]/i.test(entry.shortTitle || entry.title) ? "an" : "a"} ${(entry.shortTitle || entry.title).replace(/s$/, "").toLowerCase()} rental in Florida` }) : ""}
     ${byline(author, { date: entry.date, updated: entry.updated, readingTime: entry.readingTime, words: entry.words })}
@@ -490,7 +489,7 @@ ${breadcrumbs(crumbs)}
   <div class="wrap">
     <div class="section__head">
       <span class="eyebrow">Authors</span>
-      <h1>Who Writes Florida Ebike Rentals</h1>
+      <h1>Florida Ebike Rentals Authors</h1>
       <p>A small team. Everything published here is written by a named person who rides, rents and
       checks the data behind it — no anonymous copy, and no articles written by people who have never
       been to the towns they cover.</p>
@@ -539,7 +538,7 @@ ${adSlotScript(site, 0)}
 `;
 
   return page(site, {
-    title: "Authors - Florida Ebike Rentals",
+    title: "Florida Ebike Rentals Authors",
     description:
       "The writers behind Florida Ebike Rentals: who they are, what they cover, and the riding and research behind each section of the site.",
     path: "/authors/",

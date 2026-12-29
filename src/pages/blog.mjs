@@ -19,7 +19,7 @@ ${breadcrumbs([HOME_CRUMB, BLOG_CRUMB])}
   <div class="wrap">
     <div class="section__head">
       <span class="eyebrow">Blog</span>
-      <h1>Florida E-Bike Rental Guides</h1>
+      <h1>Florida E-Bike Rental Guides - Laws, Prices, Routes and Tips</h1>
       <p>Practical guides for renting and riding an e-bike in Florida — the law, the pricing, the
       routes worth renting for, and what to check before you sign the rental agreement.</p>
     </div>
@@ -116,7 +116,7 @@ export function blogPost(site, post, ctx) {
 <section class="post-head">
   <div class="wrap wrap-narrow">
     ${breadcrumbs(crumbs).replace('<div class="wrap">', "<div>")}
-    <h1>${esc(post.title)}</h1>
+    <h1>${esc(post.metaTitle || post.title)}</h1>
     <p class="lede muted">${esc(post.description)}</p>
     ${
       author

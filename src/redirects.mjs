@@ -79,6 +79,9 @@ export function computeRedirects(index, listings) {
     if (cat.legacy) out.push({ source: cat.legacy, destination: live.has(cat.slug) ? `/find/${cat.slug}/` : "/find/" });
   }
 
+  // Thin /find/<category>/<town>/ pages and near-duplicate rentals/shops pairs.
+  for (const rule of index.categoryRedirects || []) out.push(rule);
+
   out.push(...RETIRED_PAGES, ...GSC_LEGACY_REDIRECTS);
   out.sort((a, b) => a.source.localeCompare(b.source));
   return [...out, ...MERGED_SECTIONS];

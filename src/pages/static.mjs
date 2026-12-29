@@ -119,7 +119,7 @@ ${breadcrumbs([HOME_CRUMB, { href: "/sitemap/", label: "Sitemap" }])}
   <div class="wrap">
     <div class="section__head">
       <span class="eyebrow">Sitemap</span>
-      <h1>Sitemap</h1>
+      <h1>Sitemap - Florida Ebike Rentals</h1>
       <p>Every page on Florida Ebike Rentals, grouped by section. The machine-readable version lives at
       <a href="/sitemap.xml">/sitemap.xml</a>.</p>
     </div>

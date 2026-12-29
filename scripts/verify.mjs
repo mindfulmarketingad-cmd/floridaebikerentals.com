@@ -81,6 +81,12 @@ export function verify(dist, site, { redirects = [], vercelConfig = null } = {})
       }
     }
     if (html.includes("{{")) problems.push(`${pageUrl}: unreplaced template placeholder`);
+    if (/No written Google reviews are stored|No Google rating yet|coming soon|lorem ipsum|Products are being added|Guides are being added/i.test(html)) {
+      problems.push(`${pageUrl}: placeholder or empty-state copy`);
+    }
+    if (/Opening hours are not published|does not have enough Google reviews to show a star rating/i.test(html)) {
+      problems.push(`${pageUrl}: empty-state hours or rating copy`);
+    }
     // Ratings here come from Google and Viator; marking them up as this site's
     // own breaks Google's review-snippet guidelines. Only /shop/ may carry
     // Product markup, for products it actually links to.
@@ -109,7 +115,7 @@ export function verify(dist, site, { redirects = [], vercelConfig = null } = {})
       }
     }
 
-    for (const match of html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)) {
+    for (const match of html.matchAll(/(?:href|src|value)="(\/[^"#?]*)"/g)) {
       const target = match[1];
       if (target.startsWith("//")) continue;
       linkChecks++;

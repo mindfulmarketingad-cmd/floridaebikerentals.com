@@ -203,7 +203,7 @@ ${adSlot(site, "")}
         linkCard({
           href: l.url,
           title: l.name,
-          meta: l.rating ? `${l.rating.toFixed(1)} stars · ${formatReviews(l.reviews)} Google reviews` : "No Google rating yet",
+          meta: l.rating ? `${l.rating.toFixed(1)} stars · ${formatReviews(l.reviews)} Google reviews` : (l.address || `${l.city}, FL`),
           text: l.address || `${l.city}, FL`,
           more: "View shop",
         })
