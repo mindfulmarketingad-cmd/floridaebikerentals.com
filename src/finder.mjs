@@ -14,6 +14,7 @@
 import { esc, attr, trackedUrl } from "./util.mjs";
 import { facetsOf, finderFacets } from "./facets.mjs";
 import { bikeIcon } from "./bike-icons.mjs";
+import { googleMapsDirectionsUrl } from "./stay22.mjs";
 
 export const FINDER_STYLES = [
   { value: "ebike", label: "Any e-bike" },
@@ -103,7 +104,7 @@ export function finderData(listings) {
       bk: l.booking_link && l.booking_link !== l.website ? trackedUrl(l.booking_link, "finder", "booking") : "",
       f: facetsOf(l),
       a: l.address || `${l.city}, FL`,
-      m: l.maps_link || "",
+      m: googleMapsDirectionsUrl(l) || "",
       im: l.logoSmall || l.logo || l.photo || "",
       lg: l.logo ? 1 : 0,
       h: weekHours(l),

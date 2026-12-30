@@ -25,6 +25,7 @@ export function contactButtons(listing, { size = "btn--sm", primary = true, camp
 import { sceneForRegion, pictureImg } from "./images.mjs";
 import { bikeTypeRow } from "./bike-types.mjs";
 import { facetsOf, hoursAttr } from "./facets.mjs";
+import { directionsLink, googleMapsDirectionsUrl } from "./stay22.mjs";
 
 /**
  * Maps are switched off site-wide from data/site.json (`map.enabled`). The
@@ -275,7 +276,7 @@ export function listicleItem(listing, rank, { showSummary = true, rentOnly = fal
   const search = [listing.name, listing.city, listing.region, ...(listing.tags || [])].join(" ");
 
   const featured = Boolean(listing.featured);
-  const showDirections = (featured || !rentOnly) && listing.maps_link;
+  const showDirections = (featured || !rentOnly) && googleMapsDirectionsUrl(listing);
 
   return `<li class="listicle__item${featured ? " listicle__item--featured" : ""}"${featured ? " data-featured" : ""} data-filter-item data-city="${attr(listing.city)}" data-tags="|${attr(
     (listing.tags || []).join("|")
@@ -307,13 +308,7 @@ export function listicleItem(listing, rank, { showSummary = true, rentOnly = fal
       <div class="listicle__actions">
         ${contactButtons(listing)}
         ${rentOnly ? "" : `<a class="btn btn--outline btn--sm" href="${url}">Full details</a>`}
-        ${
-          showDirections
-            ? `<a class="btn btn--outline btn--sm" href="${attr(
-                listing.maps_link
-              )}" rel="nofollow noopener" target="_blank">Directions</a>`
-            : ""
-        }
+        ${showDirections ? directionsLink(listing, { className: "btn btn--outline btn--sm", text: "Directions" }) : ""}
       </div>
     </div>
   </div>
@@ -384,7 +379,7 @@ export function singleMap(listing) {
 </div>`;
 }
 
-export { listingMinimap, whereToStay, hasListingLocation } from "./stay22.mjs";
+export { listingMinimap, whereToStay, hasListingLocation, directionsLink, googleMapsDirectionsUrl } from "./stay22.mjs";
 
 /* ------------------------------------------------------- star breakdown */
 

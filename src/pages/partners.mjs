@@ -5,6 +5,7 @@ import {
 import { page, breadcrumbs, breadcrumbsBare, breadcrumbSchema } from "../layout.mjs";
 import { contactButtons, isServiceOnly,
   scoreBars, listicle, mapPanel, listingMinimap, whereToStay, faqBlock, faqSchema, linkCard, linkCloud, statRow, photo,
+  directionsLink, googleMapsDirectionsUrl,
   adSlot, adSlotScript, ADSENSE_INLINE, itemListSchema, localBusinessSchema, tagList,
   summaryFor, metaDescriptionFor, logoMark,
 } from "../components.mjs";
@@ -233,8 +234,8 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
           ? `, in the ${esc(listing.neighborhood)} area of ${esc(listing.city)}`
           : ""
       }. ${
-        listing.maps_link
-          ? `<a href="${attr(listing.maps_link)}" rel="nofollow noopener" target="_blank">Open directions in Google Maps</a>.`
+        googleMapsDirectionsUrl(listing)
+          ? `${directionsLink(listing, { text: "Open directions in Google Maps" })}.`
           : ""
       }</p>`,
     },
@@ -267,8 +268,8 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
           ? `, or check <a href="${attr(trackedUrl(listing.website, "listing"))}" rel="nofollow noopener" target="_blank" data-out="website" data-partner="${attr(listing.name)}">its website</a>`
           : ""
       }. You can also ${
-        listing.maps_link
-          ? `get <a href="${attr(listing.maps_link)}" rel="nofollow noopener" target="_blank">directions in Google Maps</a> and walk in`
+        googleMapsDirectionsUrl(listing)
+          ? `get ${directionsLink(listing, { text: "directions in Google Maps" })} and walk in`
           : `visit at ${esc(listing.address || listing.city)}`
       }. ${service ? `${esc(listing.name)} sells and repairs bikes, including e-bikes, but does not rent them. Ask about turnaround time and the price of parts and labour before you drop a bike off.` : "Ask about the price, the deposit and what the rental includes before you pay."}</p>`,
     },
@@ -285,7 +286,7 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
       ${rankInCity ? `<span>Ranked #${rankInCity} of ${city.listings.length} in ${esc(listing.city)}</span>` : ""}
     </div>
     <p class="detail-hero__biz">${contactButtons(listing, { size: "", campaign: "listing" })}${
-      listing.maps_link ? ` <a class="btn btn--outline-light" href="${attr(listing.maps_link)}" rel="nofollow noopener" target="_blank">Directions</a>` : ""
+      googleMapsDirectionsUrl(listing) ? ` ${directionsLink(listing, { className: "btn btn--outline-light", text: "Directions" })}` : ""
     } <a class="btn btn--outline-light" href="${attr(reviewUrl(listing))}">Reviews</a></p>
   </div>
 </section>
@@ -391,8 +392,8 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
         <div><dt>Address</dt><dd>${esc(listing.address || `${listing.city}, FL`)}</dd></div>
       </dl>
       <div class="panel-actions">${contactButtons(listing, { size: "btn--block", campaign: "listing" })}${
-        listing.maps_link
-          ? `<a class="btn btn--outline btn--block" href="${attr(listing.maps_link)}" rel="nofollow noopener" target="_blank">Get directions</a>`
+        googleMapsDirectionsUrl(listing)
+          ? directionsLink(listing, { className: "btn btn--outline btn--block", text: "Get directions" })
           : ""
       }</div>
       <p class="sent-you">When you call ${esc(listing.name)}, tell them Florida Ebike Rentals sent you &#128578;</p>
@@ -443,8 +444,8 @@ export function partnerPage(site, listing, { listings, index, blog, cityLinker, 
 <div class="action-bar">
   ${contactButtons(listing, { size: "", campaign: "listing" })}
   ${
-    listing.maps_link
-      ? `<a class="btn btn--outline" href="${attr(listing.maps_link)}" rel="nofollow noopener" target="_blank">Directions</a>`
+    googleMapsDirectionsUrl(listing)
+      ? directionsLink(listing, { className: "btn btn--outline", text: "Directions" })
       : ""
   }
 </div>

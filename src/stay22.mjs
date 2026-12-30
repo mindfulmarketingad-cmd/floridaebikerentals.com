@@ -69,13 +69,29 @@ export function googleMapsEmbedUrl(listing) {
 }
 
 export function googleMapsDirectionsUrl(listing) {
-  const mapsLink = String(listing?.maps_link || "");
-  if (/^https:\/\/(www\.)?google\.com\/maps/i.test(mapsLink)) return mapsLink;
   if (hasListingCoords(listing)) {
     return `https://www.google.com/maps/dir/?api=1&destination=${listing.lat},${listing.lng}`;
   }
   const address = listingAddress(listing);
   return address ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}` : null;
+}
+
+/**
+ * Shared directions anchor. The href is always the universal Google Maps
+ * directions URL so crawlers and no-JS visitors still get a working link.
+ * data-directions lets the sitewide script send iPhone/iPad taps to Apple Maps
+ * and drop target=_blank on phones so the OS can hand off to the maps app.
+ */
+export function directionsLink(listing, { className = "", text = "Directions" } = {}) {
+  const href = googleMapsDirectionsUrl(listing);
+  if (!href) return "";
+  const address = listingAddress(listing);
+  const cls = className ? ` class="${attr(className)}"` : "";
+  return `<a${cls} href="${attr(href)}" rel="nofollow noopener" target="_blank" data-directions${
+    hasListingCoords(listing) ? ` data-lat="${attr(listing.lat)}" data-lng="${attr(listing.lng)}"` : ""
+  }${address ? ` data-address="${attr(address)}"` : ""}${
+    listing?.name ? ` data-name="${attr(listing.name)}"` : ""
+  }>${esc(text)}</a>`;
 }
 
 export function listingMapLabel(listing) {
@@ -103,7 +119,7 @@ export function listingMinimap(listing) {
   </div>
   <p class="listing-map__meta">
     ${address ? `<span>${esc(address)}</span>` : ""}
-    <a href="${attr(directions)}" rel="nofollow noopener" target="_blank">Get directions</a>
+    ${directionsLink(listing, { text: "Get directions" })}
   </p>
 </div>`;
 }

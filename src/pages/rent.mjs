@@ -16,6 +16,7 @@
 import { esc, attr } from "../util.mjs";
 import { page, breadcrumbSchema } from "../layout.mjs";
 import { faqBlock, faqSchema } from "../components.mjs";
+import { googleMapsDirectionsUrl, listingAddress } from "../stay22.mjs";
 import { photoFor, figure, ownPhoto, sitePhoto } from "../images.mjs";
 import { bikeIcon } from "../bike-icons.mjs";
 
@@ -408,7 +409,8 @@ export function adminShopsJson(rawListings, index) {
     rv: l.reviews || 0,
     p: l.phone || "",
     w: l.website || "",
-    m: l.maps_link || "",
+    m: googleMapsDirectionsUrl(l) || "",
+    a: listingAddress(l) || "",
     sv: SERVICES.filter((s) => s.match(l)).map((s) => s.value),
     tg: l.tags || [],
   }));

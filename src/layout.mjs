@@ -370,6 +370,18 @@ function gaInlineConfig(site) {
   );
 }
 
+/* Tiny end-of-body script: iPhone/iPad directions open Apple Maps, Android
+   keeps the Google Maps URL (which the OS hands to the Google Maps app), and
+   phones open in the same tab so that handoff is not trapped in a new window.
+   Desktop keeps the default Google Maps href and a new tab. Runs after the
+   markup is parsed, so it is not render-blocking and cannot shift layout. */
+const DIRECTIONS_SCRIPT =
+  "(function(){var n=navigator,u=n.userAgent||\"\",ios=/iP(hone|ad|od)/.test(u)||(n.platform===\"MacIntel\"&&n.maxTouchPoints>1),mob=ios||/Android/i.test(u);" +
+  "function paint(a){if(ios){var lat=a.getAttribute(\"data-lat\"),lng=a.getAttribute(\"data-lng\"),addr=a.getAttribute(\"data-address\")||\"\",name=a.getAttribute(\"data-name\")||\"\",dest=(lat&&lng)?lat+\",\"+lng:(addr?encodeURIComponent(addr):\"\");if(dest)a.setAttribute(\"href\",\"https://maps.apple.com/?daddr=\"+dest+(name?\"&q=\"+encodeURIComponent(name):\"\"));}" +
+  "if(mob)a.removeAttribute(\"target\");else a.setAttribute(\"target\",\"_blank\");}" +
+  "function apply(){var list=document.querySelectorAll(\"a[data-directions]\"),i;for(i=0;i<list.length;i++)paint(list[i]);}" +
+  "apply();if(window.MutationObserver)new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});})();";
+
 function gaLoader(site) {
   const inline = gaInlineConfig(site);
   if (!inline) return "";
@@ -431,7 +443,7 @@ export function page(site, opts) {
   );
   const gaInline = gaInlineConfig(site);
   const analytics = Boolean(gaInline);
-  const allInline = [...schemaSources, ...inlineScripts, ...(gaInline ? [gaInline] : [])];
+  const allInline = [...schemaSources, ...inlineScripts, DIRECTIONS_SCRIPT, ...(gaInline ? [gaInline] : [])];
 
   return `<!doctype html>
 <html lang="${attr(site.language)}" class="no-js">
@@ -496,6 +508,7 @@ ${header(path, site)}
 ${body}
 </main>
 ${footer(site, footerColumns)}
+<script>${DIRECTIONS_SCRIPT}</script>
 <script src="${JS_URL}" defer></script>
 </body>
 </html>
