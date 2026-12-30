@@ -10,7 +10,9 @@ function inline(text) {
   out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, href) => {
     if (!/^(https?:\/\/|\/|#|mailto:|tel:)/.test(href)) return label;
     const external = /^https?:\/\//.test(href);
-    return `<a href="${href}"${external ? ' rel="noopener nofollow" target="_blank"' : ""}>${label}</a>`;
+    const affiliate = /(?:amazon\.com|amzn\.to|stay22\.com)/i.test(href);
+    const rel = affiliate ? "sponsored nofollow noopener" : "noopener nofollow";
+    return `<a href="${href}"${external ? ` rel="${rel}" target="_blank"` : ""}>${label}</a>`;
   });
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   out = out.replace(/(^|[\s(])\*([^*]+)\*/g, "$1<em>$2</em>");
@@ -97,9 +99,21 @@ export function render(markdown) {
 
     if (/^[-*]\s+/.test(trimmed)) {
       const items = [];
-      while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^[-*]\s+/, ""));
-        i++;
+      while (i < lines.length) {
+        const current = lines[i];
+        const currentTrim = current.trim();
+        if (/^[-*]\s+/.test(currentTrim)) {
+          items.push(currentTrim.replace(/^[-*]\s+/, ""));
+          i++;
+          continue;
+        }
+        // Hard-wrapped Markdown continues a list item on the next indented line.
+        if (items.length && /^\s+\S/.test(current) && currentTrim && !/^(#{2,4}\s|[-*]\s|\d+[.)]\s|>|\|)/.test(currentTrim)) {
+          items[items.length - 1] += ` ${currentTrim}`;
+          i++;
+          continue;
+        }
+        break;
       }
       flushList(false, items);
       continue;
@@ -107,9 +121,20 @@ export function render(markdown) {
 
     if (/^\d+[.)]\s+/.test(trimmed)) {
       const items = [];
-      while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^\d+[.)]\s+/, ""));
-        i++;
+      while (i < lines.length) {
+        const current = lines[i];
+        const currentTrim = current.trim();
+        if (/^\d+[.)]\s+/.test(currentTrim)) {
+          items.push(currentTrim.replace(/^\d+[.)]\s+/, ""));
+          i++;
+          continue;
+        }
+        if (items.length && /^\s+\S/.test(current) && currentTrim && !/^(#{2,4}\s|[-*]\s|\d+[.)]\s|>|\|)/.test(currentTrim)) {
+          items[items.length - 1] += ` ${currentTrim}`;
+          i++;
+          continue;
+        }
+        break;
       }
       flushList(true, items);
       continue;

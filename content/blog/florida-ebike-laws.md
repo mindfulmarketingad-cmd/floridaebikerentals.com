@@ -158,3 +158,4 @@ what was proposed.
 - [E-Bike Classes Explained for Florida Renters](/blog/ebike-classes-explained/)
 - [Renting an E-Bike With Kids in Florida](/blog/family-ebike-rentals-florida/)
 - [What to Check Before You Rent an E-Bike](/blog/ebike-rental-checklist/)
+- [Best Ebike Helmets](/blog/best-ebike-helmets/)

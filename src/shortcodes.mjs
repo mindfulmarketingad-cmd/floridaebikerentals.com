@@ -11,9 +11,21 @@
  * Each one is replaced after the Markdown is rendered, so a shortcode always
  * resolves against live directory data rather than a hand-written snapshot.
  */
-import { esc, miles, slugify } from "./util.mjs";
+import { esc, attr, miles, slugify } from "./util.mjs";
 import { listicle, mapPanel } from "./components.mjs";
 import { photoById, figure } from "./images.mjs";
+
+const AMAZON_TAG = "mindfulmar026-20";
+const STAY22_AID = "mindfulmarketingagen";
+const AFFILIATE_REL = 'rel="sponsored nofollow noopener" target="_blank"';
+
+function amazonSearchUrl(query) {
+  return `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${AMAZON_TAG}`;
+}
+
+function stay22AllezUrl(address) {
+  return `https://www.stay22.com/allez/roam?aid=${STAY22_AID}&address=${encodeURIComponent(address)}`;
+}
 
 function parseArgs(raw) {
   const args = {};
@@ -77,6 +89,28 @@ export function expandShortcodes(html, ctx, seed = "page") {
   <p><strong>${esc(args.title || "Ready to ride?")}</strong> ${esc(args.text || "")}</p>
   <a class="btn btn--primary" href="${esc(args.href || "/#finder")}">${esc(args.label || "Find an E-bike")}</a>
 </div>`;
+    }
+
+    if (name === "PRODUCT") {
+      const query = args.query || args.name || "";
+      if (!query) return "";
+      const href = amazonSearchUrl(query);
+      return `<aside class="guide-card">
+  <p class="guide-card__kicker">${esc(args.best || "What to look for")}</p>
+  <h3>${esc(args.name || query)}</h3>
+  ${args.look ? `<p>${esc(args.look)}</p>` : ""}
+  <p class="guide-card__action"><a class="btn btn--primary" href="${attr(href)}" ${AFFILIATE_REL}>Check price on Amazon</a></p>
+  <p class="guide-card__note">Affiliate link. As an Amazon Associate we earn from qualifying purchases.</p>
+</aside>`;
+    }
+
+    if (name === "STAY") {
+      const place = args.place || "";
+      if (!place) return "";
+      const href = stay22AllezUrl(place);
+      const label = args.label || `Find places to stay in ${place}`;
+      return `<p class="stay-link"><a class="btn btn--outline" href="${attr(href)}" ${AFFILIATE_REL}>${esc(label)}</a>
+  <span class="small muted">Stay22 affiliate link. We may earn a commission if you book, at no extra cost to you.</span></p>`;
     }
 
     return "";

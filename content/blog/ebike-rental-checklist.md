@@ -128,3 +128,6 @@ Find a shop to call on our [find pages](/find/), or browse
 - [How Much Does It Cost to Rent an E-Bike in Florida?](/blog/ebike-rental-cost-florida/)
 - [E-Bike Classes Explained](/blog/ebike-classes-explained/)
 - [Renting an E-Bike With Kids in Florida](/blog/family-ebike-rentals-florida/)
+- [Best Ebike Locks](/blog/best-ebike-locks/)
+- [Best Ebike Helmets](/blog/best-ebike-helmets/)
+- [What to Wear for Ebike Riding](/blog/what-to-wear-for-ebike-riding/)

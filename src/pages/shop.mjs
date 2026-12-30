@@ -165,6 +165,9 @@ ${adSlot(site, "")}
       { href: "/costs/daily-vs-weekly-ebike-rental-rates/", label: "Renting vs buying" },
       { href: "/blog/ebike-classes-explained/", label: "E-bike classes explained" },
       { href: "/blog/florida-ebike-laws/", label: "Florida e-bike law" },
+      { href: "/blog/best-ebike-locks/", label: "Best e-bike locks" },
+      { href: "/blog/best-ebike-helmets/", label: "Best e-bike helmets" },
+      { href: "/blog/what-to-wear-for-ebike-riding/", label: "What to wear for e-bike riding" },
       { href: "/find/electric-bike-shops-in-florida/", label: "Florida electric bike shops" },
       { href: "/trails/", label: "Where to ride" },
     ])}

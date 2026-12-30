@@ -116,8 +116,13 @@ export function blogPost(site, post, ctx) {
 <section class="post-head">
   <div class="wrap wrap-narrow">
     ${breadcrumbs(crumbs).replace('<div class="wrap">', "<div>")}
-    <h1>${esc(post.metaTitle || post.title)}</h1>
+    <h1>${esc(post.h1 || post.metaTitle || post.title)}</h1>
     <p class="lede muted">${esc(post.description)}</p>
+    ${
+      post.affiliate
+        ? `<p class="affiliate-note"><strong>Affiliate disclosure.</strong> As an Amazon Associate we earn from qualifying purchases. Some links are affiliate links. Full details are on our <a href="/affiliate-disclosure/">affiliate disclosure</a> page.</p>`
+        : ""
+    }
     ${
       author
         ? byline(author, { date: post.date, updated: post.updated, readingTime: post.readingTime, words: post.words })

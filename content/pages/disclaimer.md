@@ -94,7 +94,9 @@ is independent of any commercial relationship.
 Program, an affiliate advertising program designed to provide a means for sites to earn advertising
 fees by advertising and linking to Amazon.com. As an Amazon Associate we earn from qualifying
 purchases. Promotional banners and product links on this site that point to Amazon are affiliate
-links and are labelled as advertising where they appear.
+links and are labelled as advertising where they appear. The dedicated
+[affiliate disclosure](/affiliate-disclosure/) explains Amazon, Stay22 and Viator links in one
+place.
 
 **Viator.** Links to guided tours on this site point to Viator, which is an affiliate partner. If
 you book a tour after following one of those links we may earn a commission, at no extra cost to
