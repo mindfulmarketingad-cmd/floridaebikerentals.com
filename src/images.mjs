@@ -409,6 +409,26 @@ export function pictureImg(photo, attrs, { sizes = "100vw", srcset = true } = {}
   return `<picture><source type="image/webp" srcset="${attr(webpSet)}"${sizesAttr}>${img}</picture>`;
 }
 
+/** Preload tag for a local LCP photo, preferring the WebP the browser will paint. */
+export function imagePreloadTag(photo, { sizes = "100vw" } = {}) {
+  if (!photo || !photo.src) return "";
+  const small = photo.small && photo.smallWidth && photo.width > photo.smallWidth ? photo.small : "";
+  const webp = webpOf(small || photo.src) || webpOf(photo.src);
+  const href = webp || small || photo.src;
+  const type = /\.webp$/i.test(href) ? ' type="image/webp"' : /\.avif$/i.test(href) ? ' type="image/avif"' : "";
+  let srcset = "";
+  if (small) {
+    const smallWebp = webpOf(small);
+    const bigWebp = webpOf(photo.src);
+    if (smallWebp && bigWebp) {
+      srcset = ` imagesrcset="${attr(`${smallWebp} ${photo.smallWidth}w, ${bigWebp} ${photo.width}w`)}" imagesizes="${attr(sizes)}"`;
+    } else {
+      srcset = ` imagesrcset="${attr(`${small} ${photo.smallWidth}w, ${photo.src} ${photo.width}w`)}" imagesizes="${attr(sizes)}"`;
+    }
+  }
+  return `<link rel="preload" as="image" href="${attr(href)}"${type}${srcset} fetchpriority="high">`;
+}
+
 /**
  * Renders a photo. `alt` should be page-specific; it falls back to the
  * library's generic description, which never names a business.

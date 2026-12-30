@@ -379,6 +379,8 @@ ${adSlotScript(site, 2)}
     description: `Rent an electric bicycle ebike today in Florida. Our finder checks ${stats.total} rental shops in ${stats.cities} towns, from 30A to Key West, for your bike, day and time.`,
     path: "/",
     body,
+    lcpPreload:
+      '<link rel="preload" as="image" href="/assets/img/original/hero-ebike-waterfront.avif" type="image/avif" fetchpriority="high">',
     imageUrls: tours ? tours.tours.map((t) => t.image).filter(Boolean).slice(0, 40) : [],
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE.repeat(2)] : [],
     schema: [

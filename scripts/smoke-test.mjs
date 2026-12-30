@@ -424,6 +424,14 @@ await page.close();
      /campaign=listing_page/.test(listingHtml) &&
      !!stayCta &&
      listingHtml.indexOf("About Bike Man Bike Rentals") < listingHtml.indexOf('id="where-to-stay"'));
+  const stayBefore=await page.$eval("iframe.where-to-stay__embed", f=>({src:f.getAttribute("src"), defer:f.getAttribute("data-embed-src")}));
+  ok("Stay22 embed stays unloaded until the Where to Stay section is scrolled into view",
+     !stayBefore.src && /stay22\.com\/embed\/gm\?[^"]*aid=mindfulmarketingagen/.test(stayBefore.defer||""));
+  await page.$eval("#where-to-stay", el=>el.scrollIntoView());
+  await page.waitForTimeout(400);
+  const stayAfter=await page.$eval("iframe.where-to-stay__embed", f=>f.getAttribute("src")||"");
+  ok("Stay22 embed loads with aid mindfulmarketingagen after scroll",
+     /stay22\.com\/embed\/gm\?[^"]*aid=mindfulmarketingagen/.test(stayAfter) && /campaign=listing_page/.test(stayAfter));
 
   const desktopDirs=await page.$$eval("a[data-directions]",n=>n.map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),lat:a.getAttribute("data-lat"),lng:a.getAttribute("data-lng")})));
   ok(`listing page desktop directions stay on Google Maps in a new tab (${desktopDirs.length} links)`,
