@@ -662,6 +662,12 @@ writeRaw(
 User-agent: *
 Allow: /
 
+# Versioned CSS and JS under /assets/ use ?v= fingerprints; without this
+# Allow, Disallow: /*?* would block Google from fetching those files.
+Allow: /assets/
+# Homepage finder and carousels load this fingerprinted JSON.
+Allow: /data/finder.json
+
 # Client-side search result URLs carry no unique content of their own.
 Disallow: /*?q=
 Disallow: /*?*
