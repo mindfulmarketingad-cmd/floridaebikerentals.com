@@ -545,6 +545,25 @@ await page.close();
      /<meta name="robots" content="noindex/.test(adm) && !sitemap.includes("/admin/") && robots.includes("Disallow: /admin/") && shops.shops.length>400);
 }
 
+// 4x2. robots.txt: Google longest-match lets versioned CSS/JS through, query pages stay blocked
+{
+  const { readFileSync } = await import("node:fs");
+  const { robotsAllows } = await import("./verify.mjs");
+  const robots=readFileSync(DIST+"/robots.txt","utf8");
+  const home=readFileSync(DIST+"/index.html","utf8");
+  const css=(home.match(/href="(\/assets\/css\/main\.css\?v=[^"]+)"/)||[])[1];
+  const js=(home.match(/src="(\/assets\/js\/app\.js\?v=[^"]+)"/)||[])[1];
+  const finder=(home.match(/data-src="(\/data\/finder\.json\?v=[^"]+)"/)||[])[1];
+  const assetsOk=css && js && robotsAllows(robots, css, "Googlebot") && robotsAllows(robots, js, "Googlebot")
+    && finder && robotsAllows(robots, finder, "Googlebot");
+  const blocked=["/?q=test","/?town=key-west","/cities/?x=1","/404.html","/admin/"];
+  const stillBlocked=blocked.every(p=>!robotsAllows(robots, p, "Googlebot"));
+  const rulesKept=["Disallow: /*?q=","Disallow: /*?*","Disallow: /404.html","Disallow: /admin/"].every(r=>robots.includes(r));
+  const oneGroup=(robots.match(/^User-agent:/gim)||[]).length===1;
+  ok(`robots.txt allows versioned CSS/JS (${css||"missing"}, ${js||"missing"}) and keeps query URLs, /404.html, and /admin/ blocked`,
+     assetsOk && stillBlocked && rulesKept && oneGroup && robots.includes("Allow: /assets/"));
+}
+
 // 4z. town + bike type pages, the town link block, and Book Now right under each type guide's description
 {
   const { readFileSync, existsSync } = await import("node:fs");

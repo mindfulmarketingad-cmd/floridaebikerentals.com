@@ -5,9 +5,71 @@
  *  - every page has exactly one <h1>, a title, a meta description and a canonical
  *  - titles and descriptions are unique and within sensible length limits
  *  - no page leaks an unescaped template placeholder
+ *  - robots.txt lets Google fetch versioned CSS/JS while query-string pages stay blocked
  */
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
+
+/**
+ * Google robots.txt matching: * is a wildcard, $ anchors the end, otherwise
+ * the rule is a prefix of the path plus query. The longest matching rule wins;
+ * a tie goes to the least restrictive rule (Allow).
+ */
+export function robotsAllows(robotsTxt, urlPath, userAgent = "*") {
+  const groups = [];
+  let current = null;
+  for (const raw of String(robotsTxt).split(/\r?\n/)) {
+    const line = raw.replace(/#.*$/, "").trim();
+    if (!line) continue;
+    const idx = line.indexOf(":");
+    if (idx === -1) continue;
+    const field = line.slice(0, idx).trim().toLowerCase();
+    const value = line.slice(idx + 1).trim();
+    if (field === "user-agent") {
+      if (!current || current.rules.length) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+      }
+      current.agents.push(value.toLowerCase());
+    } else if ((field === "allow" || field === "disallow") && current && value) {
+      current.rules.push({ allow: field === "allow", path: value });
+    }
+  }
+
+  const ua = String(userAgent).toLowerCase();
+  const specific = groups.find((g) => g.agents.some((a) => a !== "*" && (ua === a || ua.includes(a))));
+  const group = specific || groups.find((g) => g.agents.includes("*"));
+  if (!group) return true;
+
+  const matches = (pattern, path) => {
+    let re = "^";
+    for (let i = 0; i < pattern.length; i++) {
+      const c = pattern[i];
+      if (c === "*") re += ".*";
+      else if (c === "$" && i === pattern.length - 1) re += "$";
+      else re += c.replace(/[.+?^${}()|[\]\\]/g, "\\$&");
+    }
+    return new RegExp(re).test(path);
+  };
+
+  let best = null;
+  for (const rule of group.rules) {
+    if (!matches(rule.path, urlPath)) continue;
+    const len = rule.path.length;
+    if (!best || len > best.len || (len === best.len && rule.allow && !best.allow)) {
+      best = { ...rule, len };
+    }
+  }
+  return !best || best.allow;
+}
+
+function firstPartyQueryResources(html) {
+  const found = new Set();
+  for (const match of html.matchAll(/(?:href|src|data-src|data-index|data-pages)=["'](\/[^"']+\?[^"']+)["']/g)) {
+    found.add(match[1].split("#")[0]);
+  }
+  return found;
+}
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir)) {
@@ -159,6 +221,56 @@ export function verify(dist, site, { redirects = [], vercelConfig = null } = {})
         `vercel.json redirects are out of date (${(vercelConfig.redirects || []).length} there, ${redirects.length} needed). Run: npm run redirects`
       );
     }
+  }
+
+  // robots.txt: Google must be able to fetch rendering assets, including those
+  // with cache-busting query strings, while search/filter URLs stay blocked.
+  const robotsPath = join(dist, "robots.txt");
+  if (!existsSync(robotsPath)) {
+    problems.push("robots.txt: missing from the built site");
+  } else {
+    const robots = readFileSync(robotsPath, "utf8");
+    const home = existsSync(join(dist, "index.html")) ? readFileSync(join(dist, "index.html"), "utf8") : "";
+    const css = /href="(\/assets\/css\/main\.css\?v=[^"]+)"/.exec(home)?.[1];
+    const js = /src="(\/assets\/js\/app\.js\?v=[^"]+)"/.exec(home)?.[1];
+    const finder = /data-src="(\/data\/finder\.json\?v=[^"]+)"/.exec(home)?.[1];
+    if (!css) problems.push("robots.txt: homepage is missing the versioned main.css URL");
+    if (!js) problems.push("robots.txt: homepage is missing the versioned app.js URL");
+    if (!finder) problems.push("robots.txt: homepage is missing the versioned finder.json URL");
+
+    const mustAllow = [css, js, finder, "/assets/css/main.css", "/assets/js/app.js"].filter(Boolean);
+    const mustBlock = ["/?q=test", "/?town=key-west", "/cities/?x=1", "/404.html", "/admin/"];
+    for (const path of mustAllow) {
+      if (!robotsAllows(robots, path, "Googlebot")) {
+        problems.push(`robots.txt: Googlebot cannot fetch rendering resource ${path}`);
+      }
+    }
+    for (const path of mustBlock) {
+      if (robotsAllows(robots, path, "Googlebot")) {
+        problems.push(`robots.txt: ${path} should stay blocked`);
+      }
+    }
+
+    // Any other first-party URL with a query string that is a static file
+    // (not a page) must also be crawlable, or Google cannot render the page.
+    const staticQuery = /\.(css|js|json|svg|png|jpe?g|webp|avif|gif|woff2?|ttf|ico|xml|txt|webmanifest|mp4)(\?|$)/i;
+    for (const file of files) {
+      const html = readFileSync(file, "utf8");
+      if (html.includes("<body data-redirect>")) continue;
+      for (const resource of firstPartyQueryResources(html)) {
+        const pathOnly = resource.split("?")[0];
+        if (!staticQuery.test(pathOnly) && !pathOnly.startsWith("/assets/") && !pathOnly.startsWith("/data/")) continue;
+        if (!robotsAllows(robots, resource, "Googlebot")) {
+          problems.push(`robots.txt: Googlebot cannot fetch rendering resource ${resource}`);
+        }
+      }
+    }
+
+    for (const rule of ["Disallow: /*?q=", "Disallow: /*?*", "Disallow: /404.html", "Disallow: /admin/"]) {
+      if (!robots.includes(rule)) problems.push(`robots.txt: missing existing rule ${rule}`);
+    }
+    const groups = robots.match(/^User-agent:/gim) || [];
+    if (groups.length !== 1) problems.push(`robots.txt: expected one User-agent group, found ${groups.length}`);
   }
 
   const unique = [...new Set(problems)];
