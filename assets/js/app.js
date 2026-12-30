@@ -167,6 +167,45 @@
     start();
   });
 
+  /* Below-the-fold photos and embeds keep a placeholder until they near the
+     viewport, so they do not compete with the LCP image or the first paint. */
+  (function () {
+    function activate(node) {
+      var src = node.getAttribute("data-defer-src") || node.getAttribute("data-embed-src");
+      if (!src) return;
+      node.setAttribute("src", src);
+      node.removeAttribute("data-defer-src");
+      node.removeAttribute("data-embed-src");
+    }
+    var pending = $$("img[data-defer-src], iframe[data-embed-src]");
+    if (!pending.length) return;
+    if (!("IntersectionObserver" in window)) {
+      pending.forEach(activate);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        activate(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: "240px 240px" });
+    pending.forEach(function (node) { io.observe(node); });
+    // Horizontal carousels can jump past cards; load any deferred photo that
+    // is now near the viewport when the row is swiped.
+    $$(".carousel-row__track, [data-tours-track]").forEach(function (track) {
+      track.addEventListener("scroll", function () {
+        $$("img[data-defer-src]", track).forEach(function (img) {
+          var r = img.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < (window.innerHeight || 800) && r.right > -80 && r.left < (window.innerWidth || 400) + 80) {
+            activate(img);
+            io.unobserve(img);
+          }
+        });
+      }, { passive: true });
+    });
+  })();
+
   /* ------------------------------------------------- image fallbacks */
   $$("img[data-fallback]").forEach(function (img) {
     img.addEventListener("error", function () {

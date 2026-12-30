@@ -40,7 +40,15 @@ function tourImg(t, { eager = false } = {}) {
   if (!t.image) return `<img src="${TOUR_FALLBACK}" alt="${alt}" width="720" height="480" ${loading} decoding="async" data-tour-img data-fallback>`;
   const w = t.imageWidth || 720;
   const h = t.imageHeight || 480;
-  return `<img src="${attr(t.image)}" alt="${alt}" width="${w}" height="${h}" ${loading} decoding="async" data-tour-img>`;
+  if (eager) {
+    return `<img src="${attr(t.image)}" alt="${alt}" width="${w}" height="${h}" ${loading} decoding="async" data-tour-img>`;
+  }
+  // Below-the-fold Viator photos stay off the critical path: the real file is
+  // requested only when the card nears the viewport. The 360px crop is enough
+  // for carousel and grid cards, and noscript keeps the photo for no-JS visits.
+  const deferred = String(t.image).replace("attractions-splice-spp-720x480", "attractions-splice-spp-360x240");
+  return `<img src="${TOUR_FALLBACK}" data-defer-src="${attr(deferred)}" alt="${alt}" width="${w}" height="${h}" ${loading} decoding="async" data-tour-img>
+    <noscript><img src="${attr(t.image)}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async" data-tour-img></noscript>`;
 }
 
 function ratingText(t) {

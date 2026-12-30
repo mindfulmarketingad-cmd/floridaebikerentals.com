@@ -15,7 +15,7 @@ import {
 } from "../components.mjs";
 import { nearbyCities } from "../data.mjs";
 import { featuredFirst } from "../featured.mjs";
-import { secondPhotoFor, figure, sceneForRegion, photoFor, stockFor, stockImg, stockCredits, SITE_PHOTOS, OWN_PHOTOS } from "../images.mjs";
+import { secondPhotoFor, figure, sceneForRegion, photoFor, stockFor, stockImg, stockCredits, SITE_PHOTOS, OWN_PHOTOS, imagePreloadTag } from "../images.mjs";
 import { findHero, resultsHead, townCards, townGrid } from "../find-hero.mjs";
 import { tagsIn, guidesFor, categoryTile, townFacts } from "./find.mjs";
 import { typeTiles } from "./city-types.mjs";
@@ -102,6 +102,7 @@ ${adSlotScript(site, 1)}
     ),
     path: "/cities/",
     body,
+    lcpPreload: imagePreloadTag(photoFor("cities")),
     ogImage: photoFor("cities").og,
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE] : [],
     schema: [
@@ -387,6 +388,7 @@ ${adSlotScript(site, 1)}
     description: blurb,
     path: city.url,
     body,
+    lcpPreload: imagePreloadTag(scene),
     ogImage: best && best.photo ? best.photo : scene.og,
     imageUrls: tourGroup ? tourGroup.tours.slice(0, 12).map((t) => t.image).filter(Boolean) : [],
     inlineScripts: [FACETS_WIDE_OPEN, ...(site.adsense?.enabled ? [ADSENSE_INLINE] : [])],

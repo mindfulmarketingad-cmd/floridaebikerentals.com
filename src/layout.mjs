@@ -12,6 +12,14 @@ const fingerprint = (rel) =>
   createHash("sha256").update(readFileSync(new URL(`../${rel}`, import.meta.url))).digest("hex").slice(0, 10);
 const CSS_URL = `/assets/css/main.css?v=${fingerprint("assets/css/main.css")}`;
 const JS_URL = `/assets/js/app.js?v=${fingerprint("assets/js/app.js")}`;
+const CRITICAL_CSS = readFileSync(new URL("../assets/css/critical.css", import.meta.url), "utf8")
+  .replace(/\/\*[\s\S]*?\*\//g, "")
+  .replace(/\s+/g, " ")
+  .trim();
+// Swap the deferred stylesheet to media=all once it has loaded. Kept tiny so
+// first paint can use the inlined critical CSS without waiting on main.css.
+const CSS_LOADER =
+  '(function(){var l=document.getElementById("main-css");if(!l)return;function a(){l.media="all"}if(l.sheet)a();else l.addEventListener("load",a)})();';
 
 /* --------------------------------------------------------------- config */
 
@@ -411,6 +419,7 @@ function adsenseLoader(site) {
  *  - imageUrls: remote images this page renders; their origins, and only
  *               theirs, are added to this page's CSP img-src
  *  - connectHosts: origins this page's scripts may fetch from (the booking backend)
+ *  - lcpPreload: optional <link rel="preload"> tag for the LCP image
  *  - bodyAttrs, headExtra, footerColumns, inlineScripts
  */
 export function page(site, opts) {
@@ -432,6 +441,7 @@ export function page(site, opts) {
     embeds = [],
     imageUrls = [],
     connectHosts = [],
+    lcpPreload = "",
   } = opts;
 
   const canonical = `${site.url}${path}`;
@@ -445,7 +455,7 @@ export function page(site, opts) {
   );
   const gaInline = gaInlineConfig(site);
   const analytics = Boolean(gaInline);
-  const allInline = [...schemaSources, ...inlineScripts, DIRECTIONS_SCRIPT, ...(gaInline ? [gaInline] : [])];
+  const allInline = [...schemaSources, ...inlineScripts, DIRECTIONS_SCRIPT, CSS_LOADER, ...(gaInline ? [gaInline] : [])];
 
   return `<!doctype html>
 <html lang="${attr(site.language)}" class="no-js">
@@ -489,7 +499,12 @@ ${/\/assets\/img\/stock\//.test(image) ? "" : `<meta property="og:image:width" c
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
 ${embeds.includes("ridewithgps") ? '<link rel="preconnect" href="https://ridewithgps.com">' : ""}
-<link rel="stylesheet" href="${CSS_URL}">
+${lcpPreload}
+<style>${CRITICAL_CSS}</style>
+<link rel="preload" href="${CSS_URL}" as="style">
+<link rel="stylesheet" href="${CSS_URL}" id="main-css" media="print">
+<script>${CSS_LOADER}</script>
+<noscript><link rel="stylesheet" href="${CSS_URL}"></noscript>
 ${headExtra}
 ${schemaTags.join("\n")}
 ${adsenseLoader(site)}

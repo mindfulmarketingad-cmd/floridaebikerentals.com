@@ -84,8 +84,7 @@ export function findHero({ crumbs, h1, lead, scene, index, current, category = n
   ${pictureImg(
     scene,
     `class="find-hero__art" alt="${attr(scene.alt)}" width="${scene.width}" height="${scene.height}" fetchpriority="high" decoding="async"`,
-    // Cover-fit over a tall box, so phones need the full-width file too: WebP only.
-    { srcset: false }
+    { sizes: "100vw" }
   )}
   <div class="find-hero__shade" aria-hidden="true"></div>
   <div class="wrap find-hero__inner">

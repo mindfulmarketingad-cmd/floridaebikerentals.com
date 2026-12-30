@@ -7,7 +7,7 @@ import {
 } from "../components.mjs";
 import { statsFor } from "../data.mjs";
 import { featuredFirst } from "../featured.mjs";
-import { photoFor, secondPhotoFor, figure, sceneForRegion } from "../images.mjs";
+import { photoFor, secondPhotoFor, figure, sceneForRegion, imagePreloadTag } from "../images.mjs";
 import { findHero, resultsHead, NEAR_ME_URL } from "../find-hero.mjs";
 
 /**
@@ -142,6 +142,7 @@ ${adSlotScript(site, 1)}
     ),
     path: "/find/",
     body,
+    lcpPreload: imagePreloadTag(scene),
     ogImage: scene.og,
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE] : [],
     schema: [
@@ -232,6 +233,7 @@ ${adSlotScript(site, 1)}
     description: clamp(category.intro),
     path: category.url,
     body,
+    lcpPreload: imagePreloadTag(scene),
     ogImage: scene.og,
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE] : [],
     schema: [
@@ -370,6 +372,7 @@ ${adSlotScript(site, 1)}
     path: town.url,
     noindex: !town.indexable,
     body,
+    lcpPreload: imagePreloadTag(scene),
     ogImage: best && best.photo ? best.photo : scene.og,
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE] : [],
     schema: [

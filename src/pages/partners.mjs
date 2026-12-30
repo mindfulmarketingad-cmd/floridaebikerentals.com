@@ -461,6 +461,11 @@ ${adSlotScript(site, 1)}
     body,
     bodyAttrs: 'class="has-action-bar"',
     ogType: "business.business",
+    lcpPreload: listing.photo
+      ? `<link rel="preload" as="image" href="${attr(listing.photo)}" fetchpriority="high">`
+      : listing.logoWebp || listing.logo
+        ? `<link rel="preload" as="image" href="${attr(listing.logoWebp || listing.logo)}" fetchpriority="high">`
+        : "",
     ogImage: listing.photo || sceneForRegion(listing.regionSlug).og || sceneForRegion(listing.regionSlug).src,
     inlineScripts: site.adsense?.enabled ? [ADSENSE_INLINE] : [],
     embeds: [

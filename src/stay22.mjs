@@ -114,8 +114,10 @@ export function listingMinimap(listing) {
   const address = listingAddress(listing);
   return `<div class="listing-map">
   <div class="listing-map__frame">
-    <iframe class="listing-map__embed" src="${attr(embed)}" title="${attr(label)}" aria-label="${attr(label)}"
+    <iframe class="listing-map__embed" data-embed-src="${attr(embed)}" title="${attr(label)}" aria-label="${attr(label)}"
       width="100%" height="240" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <noscript><iframe class="listing-map__embed" src="${attr(embed)}" title="${attr(label)}" aria-label="${attr(label)}"
+      width="100%" height="240" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
   </div>
   <p class="listing-map__meta">
     ${address ? `<span>${esc(address)}</span>` : ""}
@@ -134,8 +136,10 @@ export function whereToStay(listing) {
   <h2 id="where-to-stay-heading">${esc(heading)}</h2>
   <p>${esc(stayIntro(listing))}</p>
   <div class="where-to-stay__frame">
-    <iframe class="where-to-stay__embed" src="${attr(embed)}" title="${attr(`Places to stay near ${listing.name}`)}"
+    <iframe class="where-to-stay__embed" data-embed-src="${attr(embed)}" title="${attr(`Places to stay near ${listing.name}`)}"
       width="100%" height="${STAY22_EMBED_HEIGHT}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <noscript><iframe class="where-to-stay__embed" src="${attr(embed)}" title="${attr(`Places to stay near ${listing.name}`)}"
+      width="100%" height="${STAY22_EMBED_HEIGHT}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
   </div>
   <p class="where-to-stay__cta">
     <a class="btn btn--primary" href="${attr(allez)}" rel="sponsored nofollow noopener" target="_blank">See stays near ${esc(listing.name)}</a>
