@@ -321,6 +321,24 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1.4rem 0; font-size: .95rem; }
 .prose th, .prose td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
 .prose th { background: var(--blue-50); font-weight: 800; }
+.affiliate-note {
+  margin: 0 0 1.4rem; padding: .9rem 1.1rem; border: 1px solid var(--blue-200);
+  background: var(--blue-50); font-size: .95rem;
+}
+.guide-card {
+  margin: 1.3rem 0 1.6rem; padding: 1.2rem 1.25rem 1.15rem; border: 1px solid var(--line);
+  background: var(--white); box-shadow: var(--shadow);
+}
+.guide-card h3 { margin: .35rem 0 .65rem; }
+.guide-card p { margin: 0 0 .75rem; }
+.guide-card__kicker {
+  margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--blue-700);
+}
+.guide-card__action { margin: 1rem 0 .55rem; }
+.guide-card__note { margin: 0; font-size: .82rem; color: var(--ink-mute); }
+.stay-link { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; }
+.stay-link .small { flex: 1 1 16rem; }
 
 /* ---------- grids & cards ---------- */
 .grid { display: grid; gap: 1.1rem; }

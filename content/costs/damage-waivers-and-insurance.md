@@ -111,4 +111,5 @@ waiver. Credit card rental cover is generally written for cars and rarely extend
 
 In most contracts you are liable for the replacement value, commonly $1,500 to $4,000, whether or
 not you took a waiver and often whether or not it was locked. Use the shop's lock every time, secure
-through the frame, and never leave a bike on the street overnight.
+through the frame, and never leave a bike on the street overnight. For lock types and how to size
+one to an e-bike, see [best ebike locks](/blog/best-ebike-locks/).

@@ -76,6 +76,7 @@ export const FOOTER_LINKS = [
   { href: "/business/", label: "For businesses" },
   { href: "/contact/", label: "Contact" },
   { href: "/disclaimer/", label: "Disclaimer" },
+  { href: "/affiliate-disclosure/", label: "Affiliate Disclosure" },
   { href: "/privacy/", label: "Privacy" },
   { href: "/terms/", label: "Terms" },
   { href: "/sitemap/", label: "Sitemap" },
@@ -337,7 +338,8 @@ function footer(site, extras) {
       <p>${esc(site.name)} is a participant in the Amazon Services LLC Associates Program. As an
       Amazon Associate we earn from qualifying purchases. We also earn a commission on tours booked
       through Viator. Promotional links across the site, including the banner at the top of every
-      page, are paid links. See our <a href="/disclaimer/">disclaimer</a> for full details.</p>
+      page, are paid links. See our <a href="/affiliate-disclosure/">affiliate disclosure</a> and
+      <a href="/disclaimer/">disclaimer</a> for full details.</p>
     </div>
   </div>
 </footer>`;

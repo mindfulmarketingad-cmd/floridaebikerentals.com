@@ -575,6 +575,7 @@ const STATIC_META = {
   about: { priority: 0.6 },
   contact: { priority: 0.6 },
   disclaimer: { priority: 0.3 },
+  "affiliate-disclosure": { priority: 0.3 },
   privacy: { priority: 0.3 },
   terms: { priority: 0.3 },
 };

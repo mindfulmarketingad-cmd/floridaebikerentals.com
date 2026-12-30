@@ -120,3 +120,5 @@ rental line on (305) 363-1922 to ask the seven questions above.
 - [Florida E-Bike Laws Explained](/blog/florida-ebike-laws/)
 - [What to Check Before You Rent an E-Bike](/blog/ebike-rental-checklist/)
 - [How Much Does It Cost to Rent an E-Bike in Florida?](/blog/ebike-rental-cost-florida/)
+- [Best Ebike Helmets](/blog/best-ebike-helmets/)
+- [What to Wear for Ebike Riding](/blog/what-to-wear-for-ebike-riding/)
