@@ -1666,7 +1666,10 @@
             '<div class="admin-shop__actions">' +
               (s.p ? '<a class="btn btn--outline btn--sm" href="tel:' + esc(s.p) + '">' + esc(s.p) + "</a>" : "") +
               (s.w ? '<a class="btn btn--outline btn--sm" href="' + esc(s.w) + '" target="_blank" rel="noopener nofollow">Website</a>' : "") +
-              (s.m ? '<a class="btn btn--outline btn--sm" href="' + esc(s.m) + '" target="_blank" rel="noopener nofollow">Map</a>' : "") +
+              (s.m ? '<a class="btn btn--outline btn--sm" href="' + esc(s.m) + '" target="_blank" rel="noopener nofollow" data-directions' +
+                (s.lat != null && s.lng != null ? ' data-lat="' + esc(String(s.lat)) + '" data-lng="' + esc(String(s.lng)) + '"' : "") +
+                (s.a ? ' data-address="' + esc(s.a) + '"' : "") +
+                (s.n ? ' data-name="' + esc(s.n) + '"' : "") + ">Map</a>" : "") +
               '<button class="btn btn--blue btn--sm" type="button" data-assign="' + esc(s.s) + '">Assign</button>' +
             "</div></li>";
         }).join("") || '<li class="muted">No shops within ' + radius + " miles. Widen the distance.</li>") + "</ol>";

@@ -425,6 +425,10 @@ await page.close();
      !!stayCta &&
      listingHtml.indexOf("About Bike Man Bike Rentals") < listingHtml.indexOf('id="where-to-stay"'));
 
+  const desktopDirs=await page.$$eval("a[data-directions]",n=>n.map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),lat:a.getAttribute("data-lat"),lng:a.getAttribute("data-lng")})));
+  ok(`listing page desktop directions stay on Google Maps in a new tab (${desktopDirs.length} links)`,
+     desktopDirs.length>=4 && desktopDirs.every(a=>/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=-?\d/.test(a.href||"") && a.target==="_blank" && a.lat && a.lng));
+
   // No listing image anywhere is hotlinked or drawn wider than its file
   await page.goto("http://localhost:8099/cities/daytona-beach/",{waitUntil:"load"});
   await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight)); await page.waitForTimeout(600);
@@ -653,4 +657,47 @@ await page.waitForTimeout(200);
 const open=await page.$eval(".faq__item","e"in{}?0:(e)=>e.hasAttribute("open"));
 ok("FAQ accordion opens", open);
 await page.close();
+// Directions links: iPhone/iPad open Apple Maps in the same tab; Android keeps
+// the Google Maps URL and also stays in the same tab so the OS can hand off.
+{
+  const iphone=await b.newContext({...devices["iPhone 13"]});
+  page=await iphone.newPage();
+  await page.goto("http://localhost:8099/cities/key-west/bike-man-bike-rentals/",{waitUntil:"load"});
+  const iosDirs=await page.$$eval("a[data-directions]",n=>n.map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target"),lat:a.getAttribute("data-lat"),lng:a.getAttribute("data-lng"),name:a.getAttribute("data-name")})));
+  ok(`iPhone listing directions open Apple Maps in the same tab (${iosDirs.length} links)${iosDirs[0]?" — "+iosDirs[0].href:""}`,
+     iosDirs.length>=4 && iosDirs.every(a=>a.href===`https://maps.apple.com/?daddr=${a.lat},${a.lng}&q=${encodeURIComponent(a.name||"")}` && !a.target));
+  await iphone.close();
+
+  const ipad=await b.newContext({
+    userAgent:"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15",
+    viewport:{width:1024,height:1366},
+    hasTouch:true,
+  });
+  page=await ipad.newPage();
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,"platform",{get:()=>"MacIntel"});
+    Object.defineProperty(navigator,"maxTouchPoints",{get:()=>5});
+  });
+  await page.goto("http://localhost:8099/cities/key-west/bike-man-bike-rentals/",{waitUntil:"load"});
+  const ipadDirs=await page.$$eval("a[data-directions]",n=>n.map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target")})));
+  ok(`iPadOS reporting as Mac with touch opens Apple Maps in the same tab (${ipadDirs.length} links)`,
+     ipadDirs.length>=4 && ipadDirs.every(a=>/^https:\/\/maps\.apple\.com\/\?daddr=/.test(a.href||"") && !a.target));
+  await ipad.close();
+
+  const android=await b.newContext({...devices["Pixel 7"]});
+  page=await android.newPage();
+  await page.goto("http://localhost:8099/cities/key-west/bike-man-bike-rentals/",{waitUntil:"load"});
+  const andDirs=await page.$$eval("a[data-directions]",n=>n.map(a=>({href:a.getAttribute("href"),target:a.getAttribute("target")})));
+  ok(`Android listing directions keep Google Maps and open in the same tab (${andDirs.length} links)`,
+     andDirs.length>=4 && andDirs.every(a=>/^https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=/.test(a.href||"") && !a.target));
+  await android.close();
+
+  page=await b.newPage();
+  await page.goto("http://localhost:8099/cities/key-west/",{waitUntil:"load"});
+  const townDirs=await page.$$eval("a[data-directions]",n=>n.length);
+  const townGoogle=await page.$$eval("a[data-directions]",n=>n.every(a=>/google\.com\/maps\/dir/.test(a.getAttribute("href")||"")));
+  ok(`Key West town page directions links use the shared Google Maps URL (${townDirs})`, townDirs>=2 && townGoogle);
+  await page.close();
+}
+
 await b.close();server.close();

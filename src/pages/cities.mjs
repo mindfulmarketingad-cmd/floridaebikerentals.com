@@ -11,6 +11,7 @@ import { esc, attr, formatReviews, commaList, plural, clamp, phoneHref, seededPi
 import { page, breadcrumbSchema } from "../layout.mjs";
 import {
   listicle, faqBlock, faqSchema, linkCard, adSlot, adSlotScript, ADSENSE_INLINE, itemListSchema, photo,
+  directionsLink, googleMapsDirectionsUrl,
 } from "../components.mjs";
 import { nearbyCities } from "../data.mjs";
 import { featuredFirst } from "../featured.mjs";
@@ -258,7 +259,7 @@ ${(() => {
 <section class="section section--tint" id="location">
   <div class="wrap">
     <h2>Location &amp; directions</h2>
-    <p class="muted">Where each ${esc(city.name)} shop is, from its Google listing. Directions open in Google Maps.${(() => { const p = site.phone; return p && p.number ? ` Each shop's phone number and website are on its listing above.` : ""; })()}</p>
+    <p class="muted">Where each ${esc(city.name)} shop is, from its Google listing. Directions open in your maps app.${(() => { const p = site.phone; return p && p.number ? ` Each shop's phone number and website are on its listing above.` : ""; })()}</p>
     <div class="table-wrap">
       <table class="data-table">
         <thead><tr><th scope="col">Shop</th><th scope="col">Address</th><th scope="col"><span class="visually-hidden">Directions</span></th></tr></thead>
@@ -270,8 +271,8 @@ ${(() => {
               l.neighborhood && l.neighborhood !== l.city ? `<br><span class="muted small">${esc(l.neighborhood)}</span>` : ""
             }</td>
           <td>${
-              l.maps_link
-                ? `<a class="btn btn--outline btn--sm" href="${attr(l.maps_link)}" rel="nofollow noopener" target="_blank">Directions</a>`
+              googleMapsDirectionsUrl(l)
+                ? directionsLink(l, { className: "btn btn--outline btn--sm", text: "Directions" })
                 : ""
             }</td>
         </tr>`
